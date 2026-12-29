@@ -24,6 +24,29 @@ nav_order: 2
   </div>
 </div>
 
+{% capture hf %}
+
+## Hugging Face
+
+[huggingface.co/KoreaPeter](https://huggingface.co/KoreaPeter)
+
+모델 8개 최근 30일 다운로드 **215,927** · 데이터셋 2개 6,380 (2026-12-29 기준)
+
+| 모델                                                                                                             | 다운로드 (30일) |
+| ---------------------------------------------------------------------------------------------------------------- | --------------- |
+| [ms-eff-gcvit-deepfake-b0-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-kodf)                 | 31,137          |
+| [ms-eff-gcvit-deepfake-b5-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-kodf)                 | 29,411          |
+| [ms-eff-gcvit-deepfake-b0-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-ff-plus-plus) | 28,578          |
+| [deepclip_b5](https://huggingface.co/KoreaPeter/deepclip_b5)                                                     | 27,158          |
+| [ms-eff-gcvit-deepfake-b0-celeb-df-v2](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-celeb-df-v2)   | 26,940          |
+| [ms-eff-gcvit-deepfake-b5-celeb-df-v2](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-celeb-df-v2)   | 26,864          |
+| [deepclip_b0](https://huggingface.co/KoreaPeter/deepclip_b0)                                                     | 23,488          |
+| [ms-eff-gcvit-deepfake-b5-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-ff-plus-plus) | 22,351          |
+
+데모: [이미지 탐지](https://huggingface.co/spaces/KoreaPeter/DeepFake-Image-Detection) · [영상 탐지](https://huggingface.co/spaces/KoreaPeter/DeepFake-Video-Detection) · [XAI 시각화](https://huggingface.co/spaces/KoreaPeter/DeepFake-Detection-XAI) · [DeepClip](https://huggingface.co/spaces/KoreaPeter/DeepClip)
+{% endcapture %}
+{{ hf | markdownify }}
+
 {% capture kaggle %}
 
 ## Kaggle

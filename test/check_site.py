@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-SLUGS = ["gc-vit"]
+SLUGS = ["gc-vit", "efficientnet", "clip"]
 REPOS = (
     "seoyunje/Lung-Image-Analysis",
     "Hanmoonsub/DeepGuard",
@@ -20,6 +20,7 @@ def check_sources():
     for p in posts:
         text = p.read_text()
         assert not re.search(r"(?:\]\(|=[\"'])/develop_blog/", text), f"old path: {p}"
+        assert "\\\\sin" not in text and "\\mathbf\\{" not in text, f"escaped math: {p}"
         assert not re.search(r"://\w+:(?!<)[^@/\s\"']+@", text), f"credential: {p}"
         assert len(re.findall(r"^\s*```", text, re.M)) % 2 == 0, f"open fence: {p}"
         for src in re.findall(r"(?:\]\(|src=[\"'])(/assets/[^)\"' ]+)", text):
@@ -48,7 +49,8 @@ def check_build(site):
     assert not (site / "_sidebar.html").exists()
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
-    assert projects.count("<table") == 2 and "## Kaggle" not in projects, "Kaggle markdown not rendered"
+    assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
+    assert projects.count("<table") == 3 and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
     for d in ("cv", "publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 
