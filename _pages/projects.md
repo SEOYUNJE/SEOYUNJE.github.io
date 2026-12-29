@@ -19,7 +19,17 @@ nav_order: 2
   {% assign sorted_projects = site.projects | sort: "importance" %}
   <div class="row row-cols-1 row-cols-md-2">
   {% for project in sorted_projects %}
-    {% include projects.liquid %}
+    <div class="col">
+  <a href="{{ project.redirect }}">
+    <div class="card h-100 hoverable">
+      <div class="card-body">
+        <h2 class="card-title">{{ project.title }}</h2>
+        <p class="card-text">{{ project.description }}</p>
+        <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars">
+      </div>
+    </div>
+  </a>
+</div>
   {% endfor %}
   </div>
 </div>

@@ -61,6 +61,7 @@ def check_build(site):
     assert not (site / "_sidebar.html").exists()
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
+    assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
     for d in ("publications", "news", "teaching", "books"):
