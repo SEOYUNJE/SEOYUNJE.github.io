@@ -107,7 +107,9 @@ def body():
         "<ul><li>Frameworks: PyTorch, PyTorch Lightning, TensorFlow</li><li>MLOps: Weights &amp; Biases</li>"
         "<li>Deployment: Docker, FastAPI, Git/GitHub</li></ul>",
         heading("Languages"),
-        "<ul><li>TOEIC 875</li><li>TEPS 351</li><li>JLPT N3</li></ul>",
+        entry("TOEIC 875", sub="Test date", when="Feb. 28, 2026"),
+        entry("TEPS 351", sub="Test date", when="Aug. 22, 2026"),
+        entry("JLPT N3", sub="Certified", when="Aug. 18, 2026"),
     ])
 
 
