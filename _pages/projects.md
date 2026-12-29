@@ -60,8 +60,8 @@ Silver 1 · Bronze 2 · 최고 순위 3,314 / 217,535 (상위 1.5%)
 | 대회                                          | 주최                   | 내용                                                           | 결과                                  |
 | --------------------------------------------- | ---------------------- | -------------------------------------------------------------- | ------------------------------------- |
 | HMS – Harmful Brain Activity Classification   | Harvard Medical School | 중환자실 환자의 EEG와 스펙트로그램으로 6가지 유해 뇌 활동 분류 | **Silver** · 57 / 2,767 (상위 2.06%)  |
-| Detect Behavior with Sensor Data              | Child Mind Institute   | 손목 착용 센서 시계열로 신체 중심 반복 행동(BFRB) 탐지         | **Bronze** · 253 / 2,731 (상위 9.26%) |
-| Enefit – Predict Energy Behavior of Prosumers | Eesti Energia (Enefit) | 기상 예보와 전력 단가로 태양광 프로슈머의 발전·소비량 예측     | **Bronze** · 206 / 2,657 (상위 10%)   |
+| Detect Behavior with Sensor Data              | Child Mind Institute   | 손목 착용 센서 시계열로 신체 중심 반복 행동(BFRB) 탐지         | **Bronze** · 206 / 2,657 (상위 7.75%) |
+| Enefit – Predict Energy Behavior of Prosumers | Eesti Energia (Enefit) | 기상 예보와 전력 단가로 태양광 프로슈머의 발전·소비량 예측     | **Bronze** · 253 / 2,731 (상위 9.26%) |
 
 ### Notebooks Expert
 

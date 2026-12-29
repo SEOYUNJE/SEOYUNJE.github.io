@@ -1,6 +1,7 @@
 """Content checks: `check_site.py` (sources), `check_site.py _site` (build)."""
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -28,6 +29,12 @@ def check_sources():
 
 
 def check_build(site):
+    cv = (site / "cv/index.html").read_text()
+    assert "assets/pdf/cv.pdf" in cv and 'class="pf-side"' in cv, "no CV page"
+    pdf = site / "assets/pdf/cv.pdf"
+    text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    assert "Education" in text and "Awards" in text, "CV sections missing"
+    assert not re.search(r"01\d[- ]?\d{3,4}[- ]?\d{4}|naver\.com|AA27132", text), "private data in CV"
     built = list(site.glob("blog/20*/*/index.html"))
     missing = set(SLUGS) - {p.parent.name for p in built}
     assert not missing, f"unbuilt posts: {sorted(missing)}"
@@ -51,7 +58,7 @@ def check_build(site):
     projects = pages["projects/index.html"]
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 3 and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
-    for d in ("cv", "publications", "news", "teaching", "books"):
+    for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 
 
