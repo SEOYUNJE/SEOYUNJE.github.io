@@ -1,0 +1,73 @@
+"""Content checks: `check_site.py` (sources), `check_site.py _site` (build)."""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SLUGS = ["gc-vit", "efficientnet", "clip"]
+REPOS = (
+    "seoyunje/Lung-Image-Analysis",
+    "Hanmoonsub/DeepGuard",
+    "seoyunje/Deepclip",
+    "seoyunje/Endoscope-object-detection",
+)
+
+
+def check_sources():
+    posts = sorted(Path("_posts").glob("*.md"))
+    slugs = [p.stem[11:] for p in posts]
+    assert set(SLUGS) <= set(slugs), f"missing posts: {slugs}"
+    for p in posts:
+        text = p.read_text()
+        assert not re.search(r"(?:\]\(|=[\"'])/develop_blog/", text), f"old path: {p}"
+        assert "\\\\sin" not in text and "\\mathbf\\{" not in text, f"escaped math: {p}"
+        assert not re.search(r"://\w+:(?!<)[^@/\s\"']+@", text), f"credential: {p}"
+        assert len(re.findall(r"^\s*```", text, re.M)) % 2 == 0, f"open fence: {p}"
+        for src in re.findall(r"(?:\]\(|src=[\"'])(/assets/[^)\"' ]+)", text):
+            assert Path(src.lstrip("/")).is_file(), f"missing {src}: {p}"
+
+
+def check_build(site):
+    cv = (site / "cv/index.html").read_text()
+    assert "assets/pdf/cv.pdf" in cv and 'class="pf-side"' in cv, "no CV page"
+    pdf = site / "assets/pdf/cv.pdf"
+    text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    assert "Education" in text and "Awards" in text, "CV sections missing"
+    assert "Materials Science" in text and "Mar. 2025 – Dec. 2026" in text, "CV education history"
+    assert all(k in text for k in ("pip install deepclip", "pip install deepguard", "MCP", "Celeb-DF")), "CV open source"
+    assert "Research Experience" in text and "BILab" in text, "CV research experience"
+    assert all(d in text for d in ("Feb. 28, 2026", "Aug. 22, 2026", "Aug. 18, 2026")), "CV language dates"
+    assert "BILab" in (site / "index.html").read_text(), "About research experience"
+    assert not re.search(r"01\d[- ]?\d{3,4}[- ]?\d{4}|naver\.com|수험", text), "private data in CV"
+    built = list(site.glob("blog/20*/*/index.html"))
+    missing = set(SLUGS) - {p.parent.name for p in built}
+    assert not missing, f"unbuilt posts: {sorted(missing)}"
+    pages = {n: (site / n).read_text() for n in ("index.html", "blog/index.html", "projects/index.html")}
+    for name, html in pages.items():
+        for bad in ("example.com", "einstein", "medium.com", "blogspot", "blog.google", "your office"):
+            assert bad not in html.lower(), f"placeholder {bad}: {name}"
+    for repo in REPOS:
+        assert f"github.com/{repo}".lower() in pages["projects/index.html"].lower(), f"no project: {repo}"
+    assert "kaggle.com/seoyunje" in pages["projects/index.html"]
+    for name, html in pages.items():
+        assert "mailto:" not in html.split("<script")[0] and "seoyunje2001@gmail.com" not in html, f"raw email: {name}"
+    assert "al-email-protect" in pages["index.html"]
+    assert (site / "assets/img/prof_pic.jpg").is_file()
+    assert (site / "assets/img/banner.svg").is_file()
+    for name in ("index.html", "projects/index.html"):
+        assert 'class="pf-side"' in pages[name], f"no sidebar: {name}"
+        assert "banner.svg" in pages[name], f"no banner: {name}"
+    assert not (site / "_sidebar.html").exists()
+    assert "Paper Study" in pages["blog/index.html"]
+    projects = pages["projects/index.html"]
+    assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
+    assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
+    assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
+    for d in ("publications", "news", "teaching", "books"):
+        assert not (site / d / "index.html").exists(), f"leftover page: {d}"
+
+
+if __name__ == "__main__":
+    check_build(Path(sys.argv[1])) if len(sys.argv) > 1 else check_sources()
+    print("ok")
