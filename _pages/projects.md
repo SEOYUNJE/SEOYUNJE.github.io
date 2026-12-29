@@ -26,22 +26,31 @@ nav_order: 2
 
 {% capture hf %}
 
+## PyPI
+
+| 패키지                                                       | 설치                    | 내용                                                                  |
+| ------------------------------------------------------------ | ----------------------- | --------------------------------------------------------------------- |
+| [deepclip](https://pypi.org/project/deepclip/) v1.5.0        | `pip install deepclip`  | 이미지·영상 위조 판별 + 부위별 흔적 점수 20개, AI 에이전트용 MCP 서버 |
+| [deepguard](https://pypi.org/project/deepguard/) v2.0.1 (팀) | `pip install deepguard` | MS-Eff-GCViT 딥페이크 탐지 (B0 속도형, B5 정확도형)                   |
+
 ## Hugging Face
 
 [huggingface.co/KoreaPeter](https://huggingface.co/KoreaPeter)
 
 모델 8개 최근 30일 다운로드 **215,927** · 데이터셋 2개 6,380 (2026-12-29 기준)
 
-| 모델                                                                                                             | 다운로드 (30일) |
-| ---------------------------------------------------------------------------------------------------------------- | --------------- |
-| [ms-eff-gcvit-deepfake-b0-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-kodf)                 | 31,137          |
-| [ms-eff-gcvit-deepfake-b5-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-kodf)                 | 29,411          |
-| [ms-eff-gcvit-deepfake-b0-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-ff-plus-plus) | 28,578          |
-| [deepclip_b5](https://huggingface.co/KoreaPeter/deepclip_b5)                                                     | 27,158          |
-| [ms-eff-gcvit-deepfake-b0-celeb-df-v2](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-celeb-df-v2)   | 26,940          |
-| [ms-eff-gcvit-deepfake-b5-celeb-df-v2](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-celeb-df-v2)   | 26,864          |
-| [deepclip_b0](https://huggingface.co/KoreaPeter/deepclip_b0)                                                     | 23,488          |
-| [ms-eff-gcvit-deepfake-b5-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-ff-plus-plus) | 22,351          |
+| 모델                                                                                                             | 구조                     | 학습 데이터     | 다운로드 (30일) |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------- | --------------- |
+| [ms-eff-gcvit-deepfake-b0-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-kodf)                 | MS-Eff-GCViT B0          | KoDF            | 31,137          |
+| [ms-eff-gcvit-deepfake-b5-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-kodf)                 | MS-Eff-GCViT B5          | KoDF            | 29,411          |
+| [ms-eff-gcvit-deepfake-b0-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-ff-plus-plus) | MS-Eff-GCViT B0          | FaceForensics++ | 28,578          |
+| [deepclip_b5](https://huggingface.co/KoreaPeter/deepclip_b5)                                                     | DeepClip · CLIP ViT-L/14 | FaceForensics++ | 27,158          |
+| [ms-eff-gcvit-deepfake-b0-celeb-df-v2](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-celeb-df-v2)   | MS-Eff-GCViT B0          | Celeb-DF v2     | 26,940          |
+| [ms-eff-gcvit-deepfake-b5-celeb-df-v2](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-celeb-df-v2)   | MS-Eff-GCViT B5          | Celeb-DF v2     | 26,864          |
+| [deepclip_b0](https://huggingface.co/KoreaPeter/deepclip_b0)                                                     | DeepClip · CLIP ViT-B/16 | FaceForensics++ | 23,488          |
+| [ms-eff-gcvit-deepfake-b5-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-ff-plus-plus) | MS-Eff-GCViT B5          | FaceForensics++ | 22,351          |
+
+데이터셋: [FF++ 위조 흔적 어노테이션](https://huggingface.co/datasets/KoreaPeter/faceforensics-c23-forgery-annotation) (30일 다운로드 5,429) 외 1개
 
 데모: [이미지 탐지](https://huggingface.co/spaces/KoreaPeter/DeepFake-Image-Detection) · [영상 탐지](https://huggingface.co/spaces/KoreaPeter/DeepFake-Video-Detection) · [XAI 시각화](https://huggingface.co/spaces/KoreaPeter/DeepFake-Detection-XAI) · [DeepClip](https://huggingface.co/spaces/KoreaPeter/DeepClip)
 {% endcapture %}
