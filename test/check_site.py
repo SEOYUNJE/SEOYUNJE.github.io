@@ -35,6 +35,7 @@ def check_build(site):
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
     assert "Materials Science" in text and "Mar. 2025 – Dec. 2026" in text, "CV education history"
+    assert all(k in text for k in ("pip install deepclip", "pip install deepguard", "MCP", "Celeb-DF")), "CV open source"
     assert "Research Experience" in text and "BILab" in text, "CV research experience"
     assert all(d in text for d in ("Feb. 28, 2026", "Aug. 22, 2026", "Aug. 18, 2026")), "CV language dates"
     assert "BILab" in (site / "index.html").read_text(), "About research experience"
@@ -61,7 +62,7 @@ def check_build(site):
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
-    assert projects.count("<table") == 3 and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
+    assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
     for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 

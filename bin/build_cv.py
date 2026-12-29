@@ -101,8 +101,21 @@ def body():
               "Enefit | Energy consumption and production forecasting"),
         entry("Kaggle Notebooks Expert — 1 Gold, 30 Bronze"),
         heading("Open Source"),
-        entry("Hugging Face Models, Datasets and Spaces", link(HF, "KoreaPeter"),
-              "8 deepfake detection models · 215,927 downloads in the last 30 days", "as of Dec. 2026"),
+        entry("deepclip — PyPI package", link("https://pypi.org/project/deepclip/", "PyPI"),
+              "pip install deepclip · v1.5.0", "", [
+                  "Image and video forgery inference with 20 region-level artifact scores.",
+                  "MCP server so AI agents can check media for deepfakes, locally or through a hosted endpoint.",
+              ]),
+        entry("deepguard — PyPI package (team project)", link("https://pypi.org/project/deepguard/", "PyPI"),
+              "pip install deepguard · v2.0.1", "", [
+                  "Multi-Scale EfficientNet + GCViT deepfake detectors (B0 fast, B5 accurate) for images and videos.",
+              ]),
+        entry("Hugging Face", link(HF, "KoreaPeter"), "215,927 model downloads in the last 30 days", "as of Dec. 2026", [
+            "6 MS-Eff-GCViT models (B0/B5 × KoDF, FaceForensics++, Celeb-DF v2): 165,281 downloads.",
+            "2 DeepClip models (B0: CLIP ViT-B/16, B5: CLIP ViT-L/14): 50,646 downloads.",
+            "2 datasets, including a FaceForensics++ forgery annotation set (5,429 downloads).",
+            "4 Spaces: image detection, video detection, XAI visualization and DeepClip demos.",
+        ]),
         heading("Skills"),
         "<ul><li>Frameworks: PyTorch, PyTorch Lightning, TensorFlow</li><li>MLOps: Weights &amp; Biases</li>"
         "<li>Deployment: Docker, FastAPI, Git/GitHub</li></ul>",
