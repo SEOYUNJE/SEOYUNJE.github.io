@@ -29,6 +29,7 @@ def check_sources():
 
 
 def check_build(site):
+    assert not (site / "test").exists(), "test/ published"
     cv = (site / "cv/index.html").read_text()
     assert "assets/pdf/cv.pdf" in cv and 'class="pf-side"' in cv, "no CV page"
     pdf = site / "assets/pdf/cv.pdf"
