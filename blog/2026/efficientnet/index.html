@@ -1,0 +1,148 @@
+<!DOCTYPE html> <html lang="ko"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> EfficientNet | SEO YUN JE </title> <meta name="author" content="SEO YUN JE"> <meta name="description" content="Rethinking Model Scaling for CNNs"> <meta name="keywords" content="medical-ai, deep-learning, computer-vision, portfolio"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://seoyunje.github.io/blog/2026/efficientnet/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">SEO</span> YUN JE </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">paper study </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">EfficientNet</h1> <p class="post-meta"> Created on September 26, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/category/deep-learning"> <i class="fa-solid fa-tag fa-sm"></i> Deep Learning</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>Tan &amp; Le, ICML 2019 · <a href="https://arxiv.org/abs/1905.11946" rel="external nofollow noopener" target="_blank">논문</a></p> <h2 id="paper-summary--better-accuracy-better-efficiency-by-scaling-">Paper Summary ( better accuracy, better efficiency by scaling )</h2> <h3 id="-이전-방법들-">[ 이전 방법들 ]</h3> <p>가용 가능한 자원 내 더 높은 정확도(성능)을 얻고자 scaling을 진행하였다</p> <p>image resolution, width, depth 세개 중에 하나만 골라 scaling하는 경향이 많았음</p> <h3 id="-efficient-background-">[ Efficient Background ]</h3> <p>새로운 scaling method를 제공</p> <p>이를 통해 새로운 a family of model (efficientnet)을 발표</p> <h3 id="-efficientnet의-성능-">[ EfficientNet의 성능 ]</h3> <p>EfficientNet-B1: 7.6x smaller and 5.7x faster than ResNet-152</p> <p>EfficientNet-b7: 8.4x smaller and 6.1x faster than Gpipe</p> <h3 id="-efficientnet-논문-저자들이-생각한-핵심-질문-">[ EfficientNet 논문 저자들이 생각한 핵심 질문 ]</h3> <ul> <li>cnn model을 더 높은 정확도와 더 나은 효율성을 얻게 scaling할 수 있는 principled method는 없을까?</li> </ul> <h3 id="-conventional-scaling-vs-compound-scaling-">[ Conventional scaling vs Compound Scaling ]</h3> <p>Conventional scaling:</p> <p>→ resolution scaling 과 depth scaling 과 width scaling 세개의 scaling 기법 중 하나의 scaling만 적용하는 경우가 대부분이다</p> <p>Compound Scaling:</p> <p>→ 세개 요소 Scaling에 대해 다 한꺼번에 혼합해서 사용한다</p> <h3 id="-scaling에-관한-예전-연구-">[ Scaling에 관한 예전 연구 ]</h3> <p>일반적으로 img size를 크게 잡을수록 모델 성능이 증가하는게 잘 알려진 정설</p> <p>ResNet: Depth Scaling에 치중 ( why? layer을 깊게 쌓아도 성능이 유지되거나 증가하나? )</p> <p>→ ex) ResNet18, ResNet200 ( img_size: 224x224 고정 )</p> <table> <thead> <tr> <th><strong>모델</strong></th> <th><strong>Layer 수</strong></th> <th><strong>Params (M)</strong></th> <th><strong>FLOPs (G)</strong></th> <th><strong>Top-1 Acc (%)</strong></th> <th><strong>Top-5 Acc (%)</strong></th> </tr> </thead> <tbody> <tr> <td><strong>ResNet-18</strong></td> <td>18</td> <td>11.7M</td> <td>1.8G</td> <td>69.8</td> <td>89.1</td> </tr> <tr> <td><strong>ResNet-34</strong></td> <td>34</td> <td>21.8M</td> <td>3.7G</td> <td>73.3</td> <td>91.3</td> </tr> <tr> <td><strong>ResNet-50</strong></td> <td>50</td> <td>25.6M</td> <td>4.1G</td> <td>76.1</td> <td>92.9</td> </tr> <tr> <td><strong>ResNet-101</strong></td> <td>101</td> <td>44.5M</td> <td>7.9G</td> <td>77.4</td> <td>93.6</td> </tr> <tr> <td><strong>ResNet-152</strong></td> <td>152</td> <td>60.2M</td> <td>11.3G</td> <td>78.3</td> <td>94.1</td> </tr> </tbody> </table> <p>WidResNet, MobileNet: Width Scaling ( Channel )에 집중한다</p> <h3 id="-efficientnet-문제-정의-">[ EfficientNet 문제 정의 ]</h3> <p>기존 연구 방향: Layer 자체의 아키텍처 설계 or 개선에 집중</p> <p>해당 연구: Layer는 그대로 두되, Depth, Channel, Resolution을 가용 가능한 memory랑 flops 내에서 최대한 scaling 해서 모델의 성능을 최대화하는 걸 목표로 한다.</p> <p>단, 각 layer별로 다른 scaling을 적용 할 시, design space가 커지게 되므로 모든 layer에 동일한 constant ratio를 적용해 scaling을 진행한다</p> <h3 id="-scaling-dimensions-depths-">[ Scaling Dimensions: Depths ]</h3> <p>가장 흔한 scaling 기법 중 하나가 Depth Scaling이며 대표적으로 ResNet Family는 Depth Scaling을 통해서 만들어졌다</p> <ul> <li>deeper layers can capture richer and more complex features</li> <li>layer가 많아질수록 학습하는 시간 및 자원이 커져 부담이 존재한다</li> <li>깊은 layer일수록 vanishing radient가 발생해 표현력이 붕괴된다.</li> <li>ResNet101 이랑 ResNet 1000 둘 다 비슷한 성능을 보인다 <ul> <li> <strong>특정 depth 이후 부터는 임계점에 도달해 성능 개선 없이 거의 동일한 성능을 보인다</strong>.</li> </ul> </li> </ul> <h3 id="-scaling-dimensions-width-">[ Scaling Dimensions: Width ]</h3> <ul> <li>연구를 통해 model 더욱 wider할수록 더 많은 fine-grained feature를 얻을 수 있다</li> <li><strong>다만 wide하지만 shallow model는 high level feature를 얻기에는 어려움이 있다</strong></li> </ul> <h3 id="-scaling-dimensions-resolution-">[ Scaling Dimensions: Resolution ]</h3> <ul> <li>이미지 사이즈를 키울수록 더 많은 정보가 담겨 있기에 더 fine-grained feature 포착 가능</li> <li>다만, 해당 경우도 특정 ratio이상 기존 해상도보다 늘릴 경우 성능 한게에 도달한다</li> </ul> <p>[ CNN과 FLOPs 연산량 사이의 관계 ]</p> \[\text{FLOPs} \propto H \times W \times K_h \times K_w \times C_{\text{in}} \times C_{\text{out}}\] <table> <thead> <tr> <th><strong>요소</strong></th> <th><strong>배수 증가</strong></th> <th><strong>FLOPs 증가 폭</strong></th> </tr> </thead> <tbody> <tr> <td><strong>Depth (d)</strong></td> <td>2배</td> <td><strong>2배</strong></td> </tr> <tr> <td><strong>Width (w)</strong></td> <td>2배</td> <td><strong>4배</strong></td> </tr> <tr> <td><strong>Resolution (r)</strong></td> <td>2배</td> <td><strong>4배</strong></td> </tr> </tbody> </table> <h3 id="-parmater-vs-flops-vs-latency-">[ Parmater vs FLOPS vs Latency ]</h3> <table> <thead> <tr> <th>지표</th> <th>의미</th> <th>특징</th> <th>활용 상황</th> </tr> </thead> <tbody> <tr> <td><strong>Parameters (파라미터 수)</strong></td> <td>모델이 학습해야 하는 가중치의 개수</td> <td>모델 크기와 메모리 사용량을 직접적으로 결정</td> <td>저장 공간, 메모리 제약 고려할 때 중요</td> </tr> <tr> <td><strong>FLOPs (연산량)</strong></td> <td>추론 시 수행되는 부동소수점 연산 횟수</td> <td>이론적인 계산 복잡도 지표</td> <td>모델 효율성 비교, 연구용 성능 평가</td> </tr> <tr> <td><strong>Latency (지연 시간)</strong></td> <td>실제 하드웨어에서 입력→출력까지 걸린 시간</td> <td>CPU, GPU, TPU, 모바일 칩 등 하드웨어에 따라 크게 달라짐</td> <td>실사용 환경(앱, 서비스 배포)에서 가장 중요한 지표</td> </tr> </tbody> </table> <ul> <li>Inference Latency Comparsion <ul> <li>Latency is measured with batch size 1 on a sing core of Intel Xeon CPU E5-2690</li> </ul> </li> </ul> <h3 id="-efficientnet-architectur-experiment-">[ EfficientNet Architectur Experiment ]</h3> <ul> <li> <p>FLOPS by α·β2 ·γ2 φ</p> </li> <li>이때 α·β2·γ2≈2 이렇게 제약을 걸어놓는다</li> <li>이에, FLOPS는 2φ에 비례해서 증가한다 <ul> <li>φ=1 → flops: 2배 증가</li> <li>φ=2 → flops: 4배 증가</li> </ul> </li> <li>NAS ( Neural Architecture Search ) 기법 사용 <ul> <li>목적함수: Accuracy, FLOPS ( multiple objective optimization )</li> <li>ACC(m)×[FLOPS(m)/T]w <ul> <li>이때 w=-0.07은 정확도와 FLOPS사이의 Trade off를 조절하는 hyperparameter</li> </ul> </li> </ul> </li> <li>EfficientNet-B0: NAS 기법으로 미리 지정한 Target FLOPS: 400M 내에서 최적화한 결과물 <ul> <li>φ=1로 고정 ( 사용 가능한 자원이 2배 더 있다고 가정 )</li> <li>grid search 진행 시, a=1.2, b=1.1, r=1.15</li> </ul> </li> <li>EfficientNet B1 ~ B7: NAS를 다시 쓰지 않고 Compound Scaling 규치적으로 FLOPS를 단계적으로 증가시킴 <ul> <li>EfficientNet-b0에서 구한 a=1.2, b=1.1, r=1.15을 상수로 고정</li> <li>여기서 φ=1 → 2 → 3 늘려가며 Compound Scaling 진행</li> </ul> </li> </ul> <h3 id="-efficientnet-architecture-family-">[ EfficientNet Architecture Family ]</h3> <table> <thead> <tr> <th>모델</th> <th>입력 이미지 크기</th> <th>파라미터 수</th> <th>FLOPs</th> </tr> </thead> <tbody> <tr> <td><strong>EfficientNet-B0</strong></td> <td>224 × 224</td> <td>5.3M</td> <td>0.39B</td> </tr> <tr> <td><strong>EfficientNet-B1</strong></td> <td>240 × 240</td> <td>7.8M</td> <td>0.70B</td> </tr> <tr> <td><strong>EfficientNet-B2</strong></td> <td>260 × 260</td> <td>9.2M</td> <td>1.0B</td> </tr> <tr> <td><strong>EfficientNet-B3</strong></td> <td>300 × 300</td> <td>12M</td> <td>1.8B</td> </tr> <tr> <td><strong>EfficientNet-B4</strong></td> <td>380 × 380</td> <td>19M</td> <td>4.2B</td> </tr> <tr> <td><strong>EfficientNet-B5</strong></td> <td>456 × 456</td> <td>30M</td> <td>9.9B</td> </tr> <tr> <td><strong>EfficientNet-B6</strong></td> <td>528 × 528</td> <td>43M</td> <td>19B</td> </tr> <tr> <td><strong>EfficientNet-B7</strong></td> <td>600 × 600</td> <td>66M</td> <td>37B</td> </tr> </tbody> </table> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/clip/">CLIP</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2025/gc-vit/">Global Context Vision Transformer</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 SEO YUN JE. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-paper-study",
+          title: "paper study",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-efficientnet",
+        
+          title: "EfficientNet",
+        
+        description: "Rethinking Model Scaling for CNNs",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/efficientnet/";
+          
+        },
+      },{id: "post-clip",
+        
+          title: "CLIP",
+        
+        description: "Learning Transferable Visual Models From Natural Language Supervision",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/clip/";
+          
+        },
+      },{id: "post-global-context-vision-transformer",
+        
+          title: "Global Context Vision Transformer",
+        
+        description: "Vision Transformer Architecture 공부하기",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/gc-vit/";
+          
+        },
+      },{id: "projects-deepclip",
+          title: 'DeepClip',
+          description: "CLIP 기반으로 얼굴 위조 흔적이 어느 부위에 어떤 유형으로 있는지 설명하는 모델.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/deepclip/";
+            },},{id: "projects-deepguard",
+          title: 'DeepGuard',
+          description: "CNN-ViT 하이브리드 딥페이크 탐지 서비스. 팀 졸업작품에서 AI 모델 구조 설계, 추론 API, 모델 서빙을 담당.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/deepguard/";
+            },},{id: "projects-endoscope-object-detection",
+          title: 'Endoscope Object Detection',
+          description: "위·대장 내시경 영상에서 궤양, 용종, 암을 검출하는 1-stage / 2-stage 모델 비교.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/endoscope-detection/";
+            },},{id: "projects-lung-image-analysis",
+          title: 'Lung Image Analysis',
+          description: "흉부 X-ray 폐 질환 분류와 Grad-CAM 병변 위치 시각화.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/lung-image-analysis/";
+            },},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/SEOYUNJE", "_blank");
+        },
+      },{
+        id: 'social-kaggle',
+        title: 'Kaggle',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.kaggle.com/seoyunje", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
