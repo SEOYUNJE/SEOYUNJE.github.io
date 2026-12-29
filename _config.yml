@@ -234,6 +234,7 @@ exclude:
   - package-lock.json
   - _pages/about_einstein.md
   - purgecss.config.js
+  - test/
   - README.md
   - readme_preview/
   - gems/

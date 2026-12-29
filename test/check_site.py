@@ -29,6 +29,7 @@ def check_sources():
 
 
 def check_build(site):
+    assert not (site / "test").exists(), "test/ published"
     cv = (site / "cv/index.html").read_text()
     assert "assets/pdf/cv.pdf" in cv and 'class="pf-side"' in cv, "no CV page"
     pdf = site / "assets/pdf/cv.pdf"
@@ -39,7 +40,7 @@ def check_build(site):
     assert "Research Experience" in text and "BILab" in text, "CV research experience"
     assert all(d in text for d in ("Feb. 28, 2026", "Aug. 22, 2026", "Aug. 18, 2026")), "CV language dates"
     assert "BILab" in (site / "index.html").read_text(), "About research experience"
-    assert not re.search(r"01\d[- ]?\d{3,4}[- ]?\d{4}|naver\.com|AA27132", text), "private data in CV"
+    assert not re.search(r"01\d[- ]?\d{3,4}[- ]?\d{4}|naver\.com|수험", text), "private data in CV"
     built = list(site.glob("blog/20*/*/index.html"))
     missing = set(SLUGS) - {p.parent.name for p in built}
     assert not missing, f"unbuilt posts: {sorted(missing)}"
