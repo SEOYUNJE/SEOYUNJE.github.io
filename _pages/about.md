@@ -1,34 +1,28 @@
 ---
-layout: about
+layout: default
 title: about
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
-
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
-
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
-
-announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
-
-latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+<img class="pf-banner" src="{{ '/assets/img/banner.svg' | relative_url }}" alt="">
+<div class="pf">
+{% include_relative _sidebar.liquid %}
+<div class="pf-main">
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+<h1>About me</h1>
+<p class="lead">의료 영상을 읽고, 왜 그렇게 판단했는지 설명할 수 있는 AI에 관심이 있습니다.</p>
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+<p>충북대학교 소프트웨어공학과 4학년에 재학 중입니다. 주요 관심 분야는 <b>Medical AI</b>이고, <b>컴퓨터 비전</b>과 <b>딥러닝</b>을 함께 다룹니다.</p>
+
+<p>흉부 X-ray 질환 분류와 내시경 병변 검출을 다뤄 왔고, 졸업작품 DeepGuard에서는 딥페이크 탐지 모델의 구조 설계와 서빙을 담당했습니다. Kaggle에서는 Competitions Expert, Notebooks Expert입니다.</p>
+
+<p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>, 논문 공부는 <a href="{{ '/blog/' | relative_url }}">Paper Study</a>에서 볼 수 있습니다.</p>
+
+<h2>Paper Study</h2>
+<ul>
+{% for post in site.posts limit: 3 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> · {{ post.date | date: "%Y.%m.%d" }}</li>
+{% endfor %}
+</ul>
+</div>
+</div>

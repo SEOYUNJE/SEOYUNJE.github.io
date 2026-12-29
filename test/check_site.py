@@ -1,0 +1,58 @@
+"""Content checks: `check_site.py` (sources), `check_site.py _site` (build)."""
+
+import re
+import sys
+from pathlib import Path
+
+SLUGS = ["gc-vit"]
+REPOS = (
+    "seoyunje/Lung-Image-Analysis",
+    "Hanmoonsub/DeepGuard",
+    "seoyunje/Deepclip",
+    "seoyunje/Endoscope-object-detection",
+)
+
+
+def check_sources():
+    posts = sorted(Path("_posts").glob("*.md"))
+    slugs = [p.stem[11:] for p in posts]
+    assert set(SLUGS) <= set(slugs), f"missing posts: {slugs}"
+    for p in posts:
+        text = p.read_text()
+        assert not re.search(r"(?:\]\(|=[\"'])/develop_blog/", text), f"old path: {p}"
+        assert not re.search(r"://\w+:(?!<)[^@/\s\"']+@", text), f"credential: {p}"
+        assert len(re.findall(r"^\s*```", text, re.M)) % 2 == 0, f"open fence: {p}"
+        for src in re.findall(r"(?:\]\(|src=[\"'])(/assets/[^)\"' ]+)", text):
+            assert Path(src.lstrip("/")).is_file(), f"missing {src}: {p}"
+
+
+def check_build(site):
+    built = list(site.glob("blog/20*/*/index.html"))
+    missing = set(SLUGS) - {p.parent.name for p in built}
+    assert not missing, f"unbuilt posts: {sorted(missing)}"
+    pages = {n: (site / n).read_text() for n in ("index.html", "blog/index.html", "projects/index.html")}
+    for name, html in pages.items():
+        for bad in ("example.com", "einstein", "medium.com", "blogspot", "blog.google", "your office"):
+            assert bad not in html.lower(), f"placeholder {bad}: {name}"
+    for repo in REPOS:
+        assert f"github.com/{repo}".lower() in pages["projects/index.html"].lower(), f"no project: {repo}"
+    assert "kaggle.com/seoyunje" in pages["projects/index.html"]
+    for name, html in pages.items():
+        assert "mailto:" not in html.split("<script")[0] and "seoyunje2001@gmail.com" not in html, f"raw email: {name}"
+    assert "al-email-protect" in pages["index.html"]
+    assert (site / "assets/img/prof_pic.jpg").is_file()
+    assert (site / "assets/img/banner.svg").is_file()
+    for name in ("index.html", "projects/index.html"):
+        assert 'class="pf-side"' in pages[name], f"no sidebar: {name}"
+        assert "banner.svg" in pages[name], f"no banner: {name}"
+    assert not (site / "_sidebar.html").exists()
+    assert "Paper Study" in pages["blog/index.html"]
+    projects = pages["projects/index.html"]
+    assert projects.count("<table") == 2 and "## Kaggle" not in projects, "Kaggle markdown not rendered"
+    for d in ("cv", "publications", "news", "teaching", "books"):
+        assert not (site / d / "index.html").exists(), f"leftover page: {d}"
+
+
+if __name__ == "__main__":
+    check_build(Path(sys.argv[1])) if len(sys.argv) > 1 else check_sources()
+    print("ok")

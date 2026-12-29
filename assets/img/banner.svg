@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMid slice">
+<rect width="1600" height="320" fill="#10263f"/>
+<line x1="90" y1="70" x2="190" y2="150" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="190" y1="150" x2="300" y2="60" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="190" y1="150" x2="380" y2="200" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="300" y1="60" x2="480" y2="110" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="380" y1="200" x2="480" y2="110" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="170" y1="260" x2="190" y2="150" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="60" y1="180" x2="90" y2="70" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="60" y1="180" x2="170" y2="260" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="480" y1="110" x2="560" y2="230" stroke="#4f7ea8" stroke-width="1.5"/>
+<line x1="380" y1="200" x2="560" y2="230" stroke="#4f7ea8" stroke-width="1.5"/>
+<circle cx="90" cy="70" r="7" fill="#8fd0d6"/>
+<circle cx="190" cy="150" r="7" fill="#8fd0d6"/>
+<circle cx="300" cy="60" r="7" fill="#8fd0d6"/>
+<circle cx="380" cy="200" r="7" fill="#8fd0d6"/>
+<circle cx="480" cy="110" r="7" fill="#8fd0d6"/>
+<circle cx="170" cy="260" r="7" fill="#8fd0d6"/>
+<circle cx="60" cy="180" r="7" fill="#8fd0d6"/>
+<circle cx="560" cy="230" r="7" fill="#8fd0d6"/>
+<rect x="660" y="90" width="112" height="140" rx="10" fill="#1b3a5c"/>
+<ellipse cx="716" cy="160" rx="44" ry="56" fill="none" stroke="#8fd0d6" stroke-opacity="0.35" stroke-width="2"/>
+<ellipse cx="716" cy="160" rx="34" ry="43" fill="none" stroke="#8fd0d6" stroke-opacity="0.50" stroke-width="2"/>
+<ellipse cx="716" cy="160" rx="24" ry="30" fill="none" stroke="#8fd0d6" stroke-opacity="0.65" stroke-width="2"/>
+<ellipse cx="716" cy="160" rx="14" ry="17" fill="none" stroke="#8fd0d6" stroke-opacity="0.80" stroke-width="2"/>
+<rect x="790" y="90" width="112" height="140" rx="10" fill="#1b3a5c"/>
+<ellipse cx="846" cy="160" rx="44" ry="56" fill="none" stroke="#8fd0d6" stroke-opacity="0.35" stroke-width="2"/>
+<ellipse cx="846" cy="160" rx="34" ry="43" fill="none" stroke="#8fd0d6" stroke-opacity="0.50" stroke-width="2"/>
+<ellipse cx="846" cy="160" rx="24" ry="30" fill="none" stroke="#8fd0d6" stroke-opacity="0.65" stroke-width="2"/>
+<ellipse cx="846" cy="160" rx="14" ry="17" fill="none" stroke="#8fd0d6" stroke-opacity="0.80" stroke-width="2"/>
+<rect x="920" y="90" width="112" height="140" rx="10" fill="#1b3a5c"/>
+<ellipse cx="976" cy="160" rx="44" ry="56" fill="none" stroke="#8fd0d6" stroke-opacity="0.35" stroke-width="2"/>
+<ellipse cx="976" cy="160" rx="34" ry="43" fill="none" stroke="#8fd0d6" stroke-opacity="0.50" stroke-width="2"/>
+<ellipse cx="976" cy="160" rx="24" ry="30" fill="none" stroke="#8fd0d6" stroke-opacity="0.65" stroke-width="2"/>
+<ellipse cx="976" cy="160" rx="14" ry="17" fill="none" stroke="#8fd0d6" stroke-opacity="0.80" stroke-width="2"/>
+<rect x="1050" y="90" width="112" height="140" rx="10" fill="#1b3a5c"/>
+<ellipse cx="1106" cy="160" rx="44" ry="56" fill="none" stroke="#8fd0d6" stroke-opacity="0.35" stroke-width="2"/>
+<ellipse cx="1106" cy="160" rx="34" ry="43" fill="none" stroke="#8fd0d6" stroke-opacity="0.50" stroke-width="2"/>
+<ellipse cx="1106" cy="160" rx="24" ry="30" fill="none" stroke="#8fd0d6" stroke-opacity="0.65" stroke-width="2"/>
+<ellipse cx="1106" cy="160" rx="14" ry="17" fill="none" stroke="#8fd0d6" stroke-opacity="0.80" stroke-width="2"/>
+<circle cx="992" cy="142" r="11" fill="#f0a35e"/>
+<polyline points="1190,160 1200,154 1210,164 1220,112 1230,222 1240,140 1250,166 1260,160 1270,160 1280,154 1290,164 1300,112 1310,222 1320,140 1330,166 1340,160 1350,160 1360,154 1370,164 1380,112 1390,222 1400,140 1410,166 1420,160 1430,160 1440,154 1450,164 1460,112 1470,222 1480,140 1490,166 1500,160 1510,160 1520,154 1530,164 1540,112 1550,222 1560,140 1570,166 1580,160 1590,160 1600,154" fill="none" stroke="#f0a35e" stroke-width="2.5"/>
+</svg>
