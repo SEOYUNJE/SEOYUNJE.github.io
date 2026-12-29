@@ -66,6 +66,8 @@ def body():
               "B.S. in Software, Artificial Intelligence Major · GPA 4.14 / 4.5", "Mar. 2025 – Dec. 2026"),
         entry("Chungbuk National University", "Cheongju, South Korea",
               "Department of Materials Science and Engineering", "2020 – Dec. 2023"),
+        heading("Research Experience"),
+        entry("BILab, Seoul National University", "Seoul, South Korea", "Research Intern", "Jul. 2026 – Dec. 2026"),
         heading("Research Interests"),
         "<div>Medical AI, Computer Vision, Deep Learning, Explainable AI</div>",
         heading("Projects"),

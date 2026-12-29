@@ -35,6 +35,8 @@ def check_build(site):
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
     assert "Materials Science" in text and "Mar. 2025 – Dec. 2026" in text, "CV education history"
+    assert "Research Experience" in text and "BILab" in text, "CV research experience"
+    assert "BILab" in (site / "index.html").read_text(), "About research experience"
     assert not re.search(r"01\d[- ]?\d{3,4}[- ]?\d{4}|naver\.com|AA27132", text), "private data in CV"
     built = list(site.glob("blog/20*/*/index.html"))
     missing = set(SLUGS) - {p.parent.name for p in built}
