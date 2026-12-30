@@ -70,7 +70,9 @@ def check_build(site):
     assert "4학년" not in about and "21만" not in about, "stale About text"
     main = about[about.index('role="main"') : about.index("<footer")]
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
-    assert heads == ["About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
+    assert heads == ["About me", "연구와 프로젝트", "수상", "기술 스택"], f"about sections: {heads}"
+    stack = main[main.index("기술 스택") :]
+    assert all(k in stack for k in ("<b>언어</b>", "Python", "PyTorch", "OpenCV", "FastAPI", "Docker", "MCP")), "tech stack"
     assert "Paper Study" not in main, "Paper Study still on About"
     nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
     assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"

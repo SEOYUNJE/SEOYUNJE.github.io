@@ -226,6 +226,7 @@ h3,
   vertical-align: top;
   word-break: keep-all;
 }
+.pf-table b,
 .sp-log li > b {
   font-weight: 700;
 }

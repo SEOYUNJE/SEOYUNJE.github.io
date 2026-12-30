@@ -34,14 +34,6 @@ permalink: /
 
 <p>관심 주제는 <b>Medical AI</b>, <b>컴퓨터 비전</b>, <b>설명 가능한 AI(XAI)</b>입니다. 병변 검출과 딥페이크 탐지를 하면서 "모델이 무엇을 보고 판단했는가"를 계속 물어 왔습니다.</p>
 
-<h2>Vision</h2>
-<p><b>의료진이 근거를 직접 확인할 수 있는 AI</b>를 만드는 것이 목표입니다.</p>
-<ul>
-  <li><b>지금까지</b>: 흉부 X-ray에서는 Grad-CAM으로 병변 위치를 보였고, DeepClip에서는 위조 흔적을 부위·유형별 점수로 설명했습니다.</li>
-  <li><b>다음 질문</b>: 모델이 제시한 근거가 실제 병변과 일치하는지 어떻게 정량적으로 평가할 수 있을까?</li>
-  <li><b>일하는 방식</b>: 코드와 모델을 공개해 누구나 다시 검증할 수 있게 합니다.</li>
-</ul>
-
 <h2>연구와 프로젝트</h2>
 <ul class="sp-log">
   <li><b>내시경</b><span>위·대장 병변 검출. RGB superposition 전처리로 mAP@50 0.683 → 0.956</span></li>
@@ -86,9 +78,12 @@ permalink: /
 </div>
 <p>Kaggle Notebooks에서는 <b>Gold</b> 1개를 받았습니다 (GAN with tabular data).</p>
 
-<h2>기술</h2>
+<h2>기술 스택</h2>
 <ul class="sp-log">
-  <li><b>모델</b><span>PyTorch, PyTorch Lightning, TensorFlow</span></li>
-  <li><b>실험 관리</b><span>Weights &amp; Biases</span></li>
-  <li><b>배포</b><span>Docker, FastAPI, Git/GitHub</span></li>
+  <li><b>언어</b><span>Python</span></li>
+  <li><b>딥러닝</b><span>PyTorch, PyTorch Lightning, TensorFlow, timm</span></li>
+  <li><b>컴퓨터 비전</b><span>OpenCV, Albumentations, Ultralytics (YOLO), Grad-CAM</span></li>
+  <li><b>데이터·평가</b><span>NumPy, pandas, scikit-learn, TorchMetrics</span></li>
+  <li><b>서빙·배포</b><span>FastAPI, Docker, MCP, PyPI, Hugging Face Spaces</span></li>
+  <li><b>실험·협업</b><span>Weights &amp; Biases, Git, GitHub</span></li>
 </ul>
