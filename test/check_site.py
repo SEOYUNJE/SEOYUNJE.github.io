@@ -61,6 +61,7 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    assert "AI / ML Engineer, Contributing on Medical Domain" in about and "SEO YUN JE ·" not in about, "hero copy"
     assert "2027년 2월 졸업 예정" in about and "2025.03 – 2027.02" in about, "graduation date"
     assert "4학년" not in about and "21만" not in about, "stale About text"
     main = about[about.index('role="main"') : about.index("<footer")]
