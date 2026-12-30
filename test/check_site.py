@@ -61,8 +61,11 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    for name, title in (("projects/index.html", "Projects"), ("blog/index.html", "Paper Study")):
+        hero = pages[name].split('class="sp-hero-inner"')[1].split("</div>")[0]
+        assert title in hero and "<p" not in hero, f"subtitle left: {name}"
     intro = about[about.index(">About me<") : about.index(">AI 프로젝트<")]
-    assert all(k in intro for k in ("의료 AI 엔지니어", "의료 VLM", "VLA", "Physical AI", "수술 로봇", "의료 취약", "환원")) and "설명 가능" not in intro and "<ul" not in intro, "goal-driven intro"
+    assert all(k in intro for k in ("의료 AI 엔지니어", "의료 VLM", "VLA", "Physical AI", "수술 로봇", "의료 취약", "제공하고 싶습니다")) and "환원" not in intro and "설명 가능" not in intro and "<ul" not in intro, "goal-driven intro"
     assert "검사·수술 로봇" in intro and "흉부 X-ray" not in intro and "딥페이크" not in intro and "DeepGuard" not in intro, "medical-only intro"
     assert 'class="sp-intro"' in intro and len(" ".join(re.sub("<[^>]+>", "", intro).split())) < 460, "scannable intro"
     assert "서윤제입니다" not in intro, "first-person intro left"

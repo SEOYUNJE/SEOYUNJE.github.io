@@ -36,7 +36,7 @@ permalink: /
 
   <p>지금 관심 분야는 <b>의료 영상 분석</b>과 <b>의료 VLM</b>(Vision-Language Model)입니다. 영상과 임상 언어를 함께 이해하는 모델로 의료진의 판독과 의사결정을 돕고 싶습니다.</p>
 
-  <p>다음 목표는 <b>VLA</b>(Vision-Language-Action) 기반의 <b>Physical AI</b>로 <b>검사·수술 로봇</b>을 자동화하는 것입니다. 이를 통해 <b>의료 취약 지역</b>의 시설에도 의료 서비스를 제공하며, 사회에 <b>환원</b>하고 싶습니다.</p>
+  <p>다음 목표는 <b>VLA</b>(Vision-Language-Action) 기반의 <b>Physical AI</b>로 <b>검사·수술 로봇</b>을 자동화하는 것입니다. 이를 통해 <b>의료 취약 지역</b>의 시설에도 의료 서비스를 제공하고 싶습니다.</p>
 </div>
 
 <h2>AI 프로젝트</h2>

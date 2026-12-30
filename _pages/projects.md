@@ -7,7 +7,7 @@ nav: true
 nav_order: 1
 ---
 
-{% include_relative _hero.liquid title="Projects" lead="의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록" %}
+{% include_relative _hero.liquid title="Projects" %}
 
 <ul class="sp-projects">
 {% assign sorted_projects = site.projects | sort: "importance" %}
