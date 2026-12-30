@@ -15,14 +15,15 @@
   --global-code-bg-color: #e9f0fd;
 }
 html[data-theme="dark"] {
-  --global-bg-color: #060d38;
-  --global-card-bg-color: #060d38;
+  --sp-void: #02040f;
+  --global-bg-color: #030617;
+  --global-card-bg-color: #030617;
   --global-text-color: #e5f2fc;
   --global-theme-color: #5aaeff;
   --global-hover-color: #a9d5ff;
-  --global-divider-color: #1f2c6b;
-  --global-code-bg-color: #0d174f;
-  --global-footer-bg-color: #00052e;
+  --global-divider-color: #1b2552;
+  --global-code-bg-color: #0b1030;
+  --global-footer-bg-color: #02040f;
   --global-footer-text-color: #c9d8f5;
 }
 
@@ -39,6 +40,21 @@ h3,
 #navbar .nav-link {
   font-family: var(--sp-display);
   font-weight: 600;
+}
+
+/* Deep space backdrop: nebula glow over a static star field */
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 20px 30px, rgba(229, 242, 252, 0.55), transparent) 0 0 / 190px 210px,
+    radial-gradient(1px 1px at 90px 140px, rgba(229, 242, 252, 0.35), transparent) 0 0 / 260px 230px,
+    radial-gradient(1.5px 1.5px at 160px 80px, rgba(36, 150, 237, 0.6), transparent) 0 0 / 340px 310px,
+    radial-gradient(60% 45% at 0% 45%, rgba(130, 80, 223, 0.2), transparent 70%),
+    radial-gradient(55% 45% at 100% 75%, rgba(29, 99, 237, 0.22), transparent 70%);
 }
 
 /* Navbar is part of the sky in both themes */
@@ -116,6 +132,19 @@ h3,
   margin: 0.75rem 0 0;
   max-width: 34rem;
   word-break: keep-all;
+}
+
+html[data-theme="dark"] .sp-hero {
+  background:
+    radial-gradient(70% 70% at 80% 100%, rgba(130, 80, 223, 0.45), transparent 70%),
+    radial-gradient(120% 90% at 40% 100%, #0b2b8f 0%, var(--sp-void) 65%);
+  /* fade into the page backdrop, no seam */
+  mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+}
+html[data-theme="dark"] .sp-planet {
+  box-shadow:
+    0 -6px 24px rgba(36, 150, 237, 0.8),
+    0 -28px 100px rgba(130, 80, 223, 0.55);
 }
 
 /* About me: break Korean on word boundaries */
