@@ -4,7 +4,7 @@ title: about
 permalink: /
 ---
 
-<img class="pf-banner" src="{{ '/assets/img/banner.svg' | relative_url }}" alt="">
+<img class="pf-banner" src="{{ '/assets/img/banner.svg' | relative_url }}" alt="" width="1600" height="320">
 <div class="pf">
 {% include_relative _sidebar.liquid %}
 <div class="pf-main">

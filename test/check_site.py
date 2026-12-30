@@ -70,6 +70,23 @@ def check_build(site):
     gcvit = (site / "blog/2025/gc-vit/index.html").read_text()
     assert len(re.findall(r"<h1[ >]", gcvit)) == 1, "duplicate h1: gc-vit"
     assert all(" alt=" in img for img in re.findall(r"<img\b[^>]*>", gcvit)), "img without alt: gc-vit"
+    post = "blog/2025/gc-vit/index.html"
+    for name in ("index.html", "blog/index.html", "projects/index.html", "cv/index.html", post):
+        html = (site / name).read_text()
+        assert 'property="og:title"' in html, f"no OG tags: {name}"
+        assert 'property="og:image" content="https://seoyunje.github.io/assets/img/og.png"' in html, f"no OG image: {name}"
+        for img in re.findall(r"<img\b[^>]*>", html):
+            if 'src="/assets/' in img:
+                assert " width=" in img and " height=" in img, f"unsized image: {name}: {img}"
+    assert (site / "assets/img/og.png").is_file(), "no og.png"
+    local = [i for i in re.findall(r"<img\b[^>]*>", gcvit) if 'src="/assets/' in i]
+    assert all("max-width: 100%" in i for i in local), "post image overflows on mobile"
+    assert "vit_gif.gif" not in gcvit, "heavy GIF"
+    video = re.search(r"<video\b[^>]*>", gcvit)
+    assert video and "controls" in video[0] and "autoplay" not in video[0], "video controls"
+    assert (site / "assets/video/vit.mp4").stat().st_size < 2_000_000, "video too big"
+    assert len(re.findall(r'<img\b[^>]*loading="lazy"', gcvit)) >= 3, "no lazy images"
+    assert all(" height=" in i for i in re.findall(r"<img\b[^>]*shields.io/github/stars[^>]*>", pages["projects/index.html"])), "unsized badge"
     for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 

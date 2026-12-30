@@ -7,7 +7,7 @@ nav: true
 nav_order: 2
 ---
 
-<img class="pf-banner" src="{{ '/assets/img/banner.svg' | relative_url }}" alt="">
+<img class="pf-banner" src="{{ '/assets/img/banner.svg' | relative_url }}" alt="" width="1600" height="320">
 <div class="pf">
 {% include_relative _sidebar.liquid %}
 <div class="pf-main">
@@ -25,7 +25,7 @@ nav_order: 2
       <div class="card-body">
         <h2 class="card-title">{{ project.title }}</h2>
         <p class="card-text">{{ project.description }}</p>
-        <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars">
+        <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars" height="20">
       </div>
     </div>
   </a>
