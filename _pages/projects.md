@@ -7,32 +7,18 @@ nav: true
 nav_order: 2
 ---
 
-<img class="pf-banner" src="{{ '/assets/img/banner.svg' | relative_url }}" alt="" width="1600" height="320">
-<div class="pf">
-{% include_relative _sidebar.liquid %}
-<div class="pf-main">
+{% include_relative _hero.liquid title="Projects" lead="의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록" %}
 
-<h1>Projects</h1>
-<p class="lead">의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록</p>
-
-<div class="projects">
-  {% assign sorted_projects = site.projects | sort: "importance" %}
-  <div class="row row-cols-1 row-cols-md-2">
-  {% for project in sorted_projects %}
-    <div class="col">
-  <a href="{{ project.redirect }}">
-    <div class="card h-100 hoverable">
-      <div class="card-body">
-        <h2 class="card-title">{{ project.title }}</h2>
-        <p class="card-text">{{ project.description }}</p>
-        <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars" height="20">
-      </div>
-    </div>
-  </a>
-</div>
-  {% endfor %}
-  </div>
-</div>
+<ul class="sp-projects">
+{% assign sorted_projects = site.projects | sort: "importance" %}
+{% for project in sorted_projects %}
+  <li>
+    <h2><a href="{{ project.redirect }}">{{ project.title }}</a></h2>
+    <p>{{ project.description }}</p>
+    <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars" height="20">
+  </li>
+{% endfor %}
+</ul>
 
 {% capture hf %}
 
@@ -110,6 +96,3 @@ Gold 1 · Bronze 30 · 최고 순위 495 / 60,606 (상위 0.8%)
 
 {% endcapture %}
 {{ kaggle | markdownify }}
-
-</div>
-</div>

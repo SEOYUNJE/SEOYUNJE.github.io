@@ -31,7 +31,7 @@ def check_sources():
 def check_build(site):
     assert not (site / "test").exists(), "test/ published"
     cv = (site / "cv/index.html").read_text()
-    assert "assets/pdf/cv.pdf" in cv and 'class="pf-side"' in cv, "no CV page"
+    assert "assets/pdf/cv.pdf" in cv, "no CV page"
     pdf = site / "assets/pdf/cv.pdf"
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
@@ -55,11 +55,15 @@ def check_build(site):
         assert "mailto:" not in html.split("<script")[0] and "seoyunje2001@gmail.com" not in html, f"raw email: {name}"
     assert "al-email-protect" in pages["index.html"]
     assert (site / "assets/img/prof_pic.jpg").is_file()
-    assert (site / "assets/img/banner.svg").is_file()
-    for name in ("index.html", "projects/index.html"):
-        assert 'class="pf-side"' in pages[name], f"no sidebar: {name}"
-        assert "banner.svg" in pages[name], f"no banner: {name}"
-    assert not (site / "_sidebar.html").exists()
+    for name, html in {**pages, "cv/index.html": cv}.items():
+        assert 'class="sp-hero' in html and "<canvas" in html, f"no space hero: {name}"
+        assert "banner.svg" not in html and "pf-side" not in html, f"old layout: {name}"
+    about = pages["index.html"]
+    assert 'class="sp-porthole"' in about and "prof_pic.jpg" in about, "no porthole photo"
+    route = re.search(r'<ol class="sp-route">(.*?)</ol>', about, re.S)
+    assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
+    assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
+    assert not (site / "_hero.html").exists()
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
@@ -94,6 +98,7 @@ def check_build(site):
     for path in [site / "index.html", site / "blog/index.html", site / "cv/index.html", *built]:
         html = path.read_text()
         assert "/assets/a11y.css" in html and "/assets/a11y.js" in html, f"no a11y assets: {path}"
+        assert "/assets/space.css" in html and "/assets/space.js" in html, f"no theme: {path}"
     for img in re.findall(r'<img\b[^>]*src="/assets/[^>]*>', gcvit):
         assert len(re.search(r'alt="([^"]*)"', img)[1]) > 20, f"vague alt: {img}"
     for d in ("publications", "news", "teaching", "books"):

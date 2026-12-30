@@ -16,18 +16,17 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
-<div class="post">
-
-{% assign blog_name_size = site.blog_name | size %}
-{% assign blog_description_size = site.blog_description | size %}
-
-{% if blog_name_size > 0 or blog_description_size > 0 %}
-
-  <div class="header-bar">
-    <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
+<!-- paginated pages can't use include_relative -->
+<div class="sp-hero">
+  <canvas class="sp-stars" aria-hidden="true"></canvas>
+  <div class="sp-planet" aria-hidden="true"></div>
+  <div class="sp-hero-inner">
+    <h1>Paper Study</h1>
+    <p>읽은 논문을 직관과 수식으로 다시 정리한 항해 기록</p>
   </div>
-  {% endif %}
+</div>
+
+<div class="post">
 
 {% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
 
@@ -127,7 +126,7 @@ pagination:
 <div class="row">
           <div class="col-sm-9">
 {% endif %}
-        <h3>
+        <h2 class="sp-post">
         {% if post.redirect == blank %}
           <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
         {% elsif post.redirect contains '://' %}
@@ -138,7 +137,7 @@ pagination:
         {% else %}
           <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
         {% endif %}
-      </h3>
+      </h2>
       <p>{{ post.description }}</p>
       <p class="post-meta">
         {{ read_time }} min read &nbsp; &middot; &nbsp;

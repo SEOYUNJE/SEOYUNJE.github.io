@@ -1,0 +1,377 @@
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+  --sp-void: #00084d;
+  --sp-docker: #1d63ed;
+  --sp-ion: #2496ed;
+  --sp-frost: #e5f2fc;
+  --sp-display: "Exo 2", "IBM Plex Sans KR", sans-serif;
+  --global-bg-color: #f6f9ff;
+  --global-card-bg-color: #f6f9ff;
+  --global-text-color: #0a1240;
+  --global-theme-color: #1a57d6;
+  --global-hover-color: #00084d;
+  --global-divider-color: #cfdcf5;
+  --global-code-bg-color: #e9f0fd;
+}
+html[data-theme="dark"] {
+  --global-bg-color: #060d38;
+  --global-card-bg-color: #060d38;
+  --global-text-color: #e5f2fc;
+  --global-theme-color: #5aaeff;
+  --global-hover-color: #a9d5ff;
+  --global-divider-color: #1f2c6b;
+  --global-code-bg-color: #0d174f;
+  --global-footer-bg-color: #00052e;
+  --global-footer-text-color: #c9d8f5;
+}
+
+body {
+  font-family: "IBM Plex Sans KR", sans-serif;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.post-title,
+.navbar-brand,
+#navbar .nav-link {
+  font-family: var(--sp-display);
+  font-weight: 600;
+}
+
+/* Navbar is part of the sky in both themes */
+#navbar {
+  --global-text-color: var(--sp-frost);
+  --global-hover-color: #9ccfff;
+  --global-theme-color: #9ccfff;
+  background: var(--sp-void);
+  border-bottom: 0;
+  opacity: 1;
+}
+#navbar :is(.nav-link, .navbar-brand, .navbar-brand *, #search-toggle span, #light-toggle, #light-toggle *) {
+  color: var(--sp-frost) !important;
+  opacity: 1;
+}
+#navbar .nav-item.active .nav-link {
+  text-decoration: underline 2px var(--sp-ion);
+  text-underline-offset: 0.45em;
+}
+#navbar .icon-bar {
+  background: var(--sp-frost);
+}
+#progress::-webkit-progress-value {
+  background: var(--sp-ion);
+}
+#progress::-moz-progress-bar {
+  background: var(--sp-ion);
+}
+
+/* Hero: star field over a planet horizon; the page below is the planet */
+.sp-hero {
+  position: relative;
+  width: 100vw;
+  margin: -3rem 0 2rem calc(50% - 50vw);
+  padding: 4rem 1rem 6rem;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 75% 100%, #0b2b8f 0%, var(--sp-void) 65%);
+  color: var(--sp-frost);
+}
+.sp-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sp-planet {
+  position: absolute;
+  top: calc(100% - 48px);
+  left: -50%;
+  width: 200%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  border-top: 2px solid var(--sp-ion);
+  box-shadow:
+    0 -6px 24px rgba(36, 150, 237, 0.75),
+    0 -24px 90px rgba(29, 99, 237, 0.6);
+}
+.sp-hero-inner {
+  position: relative;
+  max-width: 930px;
+  margin: 0 auto;
+}
+.sp-hero :is(p, li) {
+  color: var(--sp-frost);
+}
+.sp-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.sp-hero p {
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  word-break: keep-all;
+}
+
+/* About hero */
+.sp-about .sp-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 3rem;
+  align-items: center;
+}
+.sp-about h1 {
+  font-size: clamp(2.75rem, 9vw, 5rem);
+}
+.sp-about .sp-lead {
+  font-size: 1.25rem;
+}
+.sp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-hero a,
+.sp-hero a * {
+  color: #9ccfff;
+}
+.sp-hero a:hover {
+  color: #fff;
+}
+.sp-hero a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.sp-porthole {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 430 / 512;
+  object-fit: cover;
+  border-radius: 46% / 40%;
+  border: 8px solid #c9d8f5;
+  outline: 3px solid var(--sp-docker);
+  outline-offset: 6px;
+}
+
+/* Flight path: a real sequence, so it reads as one */
+.sp-route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+.sp-route li {
+  position: relative;
+  padding: 1.75rem 1rem 0 0;
+  border-top: 2px dashed var(--global-theme-color);
+}
+.sp-route li::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--global-theme-color);
+  background: var(--global-bg-color);
+}
+.sp-route li:last-child::before {
+  background: var(--global-theme-color);
+  box-shadow: 0 0 0 6px rgba(36, 150, 237, 0.25);
+}
+.sp-route time,
+.sp-log time {
+  display: block;
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.sp-route strong {
+  display: block;
+  font-family: var(--sp-display);
+  font-size: 1.1rem;
+}
+
+.sp-log {
+  padding: 0;
+  list-style: none;
+}
+.sp-log li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+[role="main"] .sp-post {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+.sp-projects {
+  padding: 0;
+  list-style: none;
+}
+.sp-projects li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.sp-projects h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.sp-projects p {
+  margin: 0.25rem 0 0.5rem;
+}
+
+[role="main"] h2 {
+  margin-top: 2.5rem;
+}
+[role="main"] .sp-projects h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .sp-hero {
+    padding-top: 2.5rem;
+  }
+  .sp-about .sp-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .sp-porthole {
+    order: -1;
+    width: 130px;
+    border-width: 5px;
+  }
+  .sp-route {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 8px;
+  }
+  .sp-route li {
+    padding: 0 0 1.5rem 1.75rem;
+    border-top: 0;
+    border-left: 2px dashed var(--global-theme-color);
+  }
+  .sp-route li::before {
+    top: 4px;
+    left: -9px;
+  }
+  .sp-route li:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+}
+
+/* Motion */
+.sp-pause {
+  position: absolute;
+  right: 1rem;
+  bottom: 3.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(229, 242, 252, 0.4);
+  border-radius: 999px;
+  background: rgba(0, 8, 77, 0.7);
+  color: var(--sp-frost);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.sp-pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sp-porthole {
+    animation: sp-float 7s ease-in-out infinite;
+  }
+  /* ship travels from the first waypoint to the current one */
+  .sp-route::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sp-ion),
+      0 0 14px 5px rgba(36, 150, 237, 0.8);
+    animation: sp-fly 6s ease-in-out infinite;
+  }
+  .sp-route li:last-child::before {
+    animation: sp-ping 2s ease-out infinite;
+  }
+}
+@keyframes sp-float {
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+@keyframes sp-fly {
+  0% {
+    left: 3px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80%,
+  90% {
+    left: calc(66.667% + 3px);
+    opacity: 1;
+  }
+  100% {
+    left: calc(66.667% + 3px);
+    opacity: 0;
+  }
+}
+@keyframes sp-ping {
+  from {
+    box-shadow: 0 0 0 0 rgba(36, 150, 237, 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgba(36, 150, 237, 0);
+  }
+}
+html.sp-paused .sp-porthole,
+html.sp-paused .sp-route::after,
+html.sp-paused .sp-route li:last-child::before {
+  animation-play-state: paused;
+}
+@media (max-width: 700px) {
+  .sp-route::after {
+    left: -5px;
+    top: 6px;
+    animation-name: sp-fly-down;
+  }
+}
+@keyframes sp-fly-down {
+  0% {
+    top: 6px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80%,
+  90% {
+    top: calc(100% - 4.5rem);
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 4.5rem);
+    opacity: 0;
+  }
+}

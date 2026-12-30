@@ -22,12 +22,12 @@ bundle exec jekyll serve   # http://localhost:4000
 
 ## 내용 수정
 
-| 바꿀 것                       | 파일                                        |
-| ----------------------------- | ------------------------------------------- |
-| 소개, 사이드바                | `_pages/about.md`, `_pages/_sidebar.liquid` |
-| 논문 노트                     | `_posts/YYYY-MM-DD-제목.md`                 |
-| 프로젝트 카드                 | `_projects/*.md`                            |
-| PyPI, Hugging Face, Kaggle 표 | `_pages/projects.md`                        |
+| 바꿀 것                       | 파일                                     |
+| ----------------------------- | ---------------------------------------- |
+| 소개, 상단 우주 배경          | `_pages/about.md`, `_pages/_hero.liquid` |
+| 논문 노트                     | `_posts/YYYY-MM-DD-제목.md`              |
+| 프로젝트 카드                 | `_projects/*.md`                         |
+| PyPI, Hugging Face, Kaggle 표 | `_pages/projects.md`                     |
 
 CV는 `bin/build_cv.py`를 고치고 재생성합니다. Python 3와 Chromium이 필요하며, 경로가 다르면 `CHROME`으로 지정합니다.
 
