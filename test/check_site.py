@@ -57,7 +57,7 @@ def check_build(site):
         assert "banner.svg" not in html and "pf-side" not in html, f"old layout: {name}"
     about = pages["index.html"]
     assert 'class="sp-porthole"' in about and "prof_pic.jpg" in about, "no porthole photo"
-    route = re.search(r'<ol class="sp-route">(.*?)</ol>', about, re.S)
+    route = re.search(r'<ol class="sp-route"[^>]*>(.*?)</ol>', about, re.S)
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
@@ -66,7 +66,7 @@ def check_build(site):
     assert "4학년" not in about and "21만" not in about, "stale About text"
     main = about[about.index('role="main"') : about.index("<footer")]
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
-    assert heads == ["Journey", "About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
+    assert heads == ["About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
     assert "Paper Study" not in main, "Paper Study still on About"
     nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
     assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"

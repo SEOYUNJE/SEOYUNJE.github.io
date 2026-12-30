@@ -23,8 +23,7 @@ permalink: /
   </div>
 </div>
 
-<h2>Journey</h2>
-<ol class="sp-route">
+<ol class="sp-route" aria-label="학력과 경력">
   <li><time datetime="2020">2020 – 2023.12</time><strong>신소재공학과</strong>충북대학교</li>
   <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>소프트웨어학부 인공지능전공</strong>충북대학교</li>
   <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>BILab 연구 인턴</strong>서울대학교</li>
