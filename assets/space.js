@@ -4,70 +4,81 @@ if (!localStorage.getItem("sp-space-default")) {
   if (typeof setThemeSetting === "function") setThemeSetting("dark");
 }
 
-// Drifting star field with occasional meteors.
+// Star field with the projects orbiting the portrait.
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
   const KEY = "sp-paused";
+  const COLORS = ["#e5f2fc", "#2496ed", "#9ccfff", "#5aaeff"];
+  const PHASES = [0.6, 2.7, 4.4, 0.1];
+  const TAU = Math.PI * 2;
   let paused = localStorage.getItem(KEY) === "1";
   root.classList.toggle(KEY, paused);
   const skies = [];
   const buttons = [];
 
+  // new projects in the About list become new planets
+  const names = [...document.querySelectorAll(".sp-repos a")].map((a) => a.textContent);
+
   document.querySelectorAll(".sp-hero").forEach((hero) => {
     const canvas = hero.querySelector(".sp-stars");
     const ctx = canvas.getContext("2d");
+    const inner = hero.querySelector(".sp-hero-inner");
+    const system = hero.querySelector(".sp-system");
     let seed = 7;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const stars = Array.from({ length: 220 }, () => ({ x: rand(), y: rand(), r: rand() ** 3 * 1.8 + 0.4, p: rand() * 6.3, blue: rand() < 0.18 }));
+    const stars = Array.from({ length: 170 }, () => ({ x: rand(), y: rand(), r: rand() ** 3 * 1.3 + 0.4, p: rand() * TAU }));
     let w = 0;
     let h = 0;
-    let meteor = null;
-    let nextMeteor = 2.5;
+    let time = 0;
     let visible = true;
 
-    const line = (x, y, tx, ty, width, color) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineCap = "round";
+    const dot = (x, y, r, color, alpha = 1) => {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(tx, ty);
-      ctx.stroke();
-    };
-
-    // t: seconds of motion so far
-    const draw = (t) => {
-      ctx.clearRect(0, 0, w, h);
-      const ease = reduced ? 1 : 1 - (1 - Math.min(t / 1.4, 1)) ** 3;
-      const spread = 0.35 + 0.65 * ease;
-      const tail = (1 - ease) * 0.22;
-      for (const s of stars) {
-        // bigger stars drift faster (parallax)
-        const fx = (((s.x - t * s.r * 0.006) % 1) + 1) % 1;
-        const dx = (fx - 0.5) * w;
-        const dy = (s.y - 0.5) * h;
-        const x = w / 2 + dx * spread;
-        const y = h / 2 + dy * spread;
-        ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * 2 + s.p);
-        // zero-length lines are not painted
-        line(x, y, x - dx * tail - 0.1, y - dy * tail, s.r, s.blue ? "#2496ed" : "#e5f2fc");
-      }
-      if (meteor) {
-        const age = (t - meteor.t) / 0.9;
-        const x = meteor.x * w - age * 320;
-        const y = meteor.y * h + age * 140;
-        ctx.globalAlpha = Math.sin(Math.PI * Math.min(age, 1));
-        const glow = ctx.createLinearGradient(x, y, x + 120, y - 52);
-        glow.addColorStop(0, "#fff");
-        glow.addColorStop(1, "rgba(36, 150, 237, 0)");
-        line(x, y, x + 120, y - 52, 2, glow);
-        if (age >= 1) meteor = null;
-      }
+      ctx.arc(x, y, r, 0, TAU);
+      ctx.fill();
       ctx.globalAlpha = 1;
     };
 
-    let time = 0;
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) dot(s.x * w, s.y * h, s.r, "#e5f2fc", 0.45 + 0.35 * Math.sin(time * 1.3 + s.p));
+
+      const box = system?.getBoundingClientRect();
+      const origin = canvas.getBoundingClientRect();
+      const cx = box ? box.left - origin.left + box.width / 2 : w * 0.85;
+      const cy = box ? box.top - origin.top + box.height / 2 : h * 0.55;
+      const outer = Math.max(60, Math.min(box ? 250 : 170, box ? w - cx - 16 : w * 0.3));
+      const count = system ? names.length : COLORS.length;
+      if (!system) dot(cx, cy, 14, "#2496ed");
+      ctx.font = `600 ${w < 900 ? 11 : 13}px "Exo 2", sans-serif`;
+      ctx.textAlign = "center";
+
+      for (let i = 0; i < count; i++) {
+        const rx = outer * (0.55 + (0.45 * i) / Math.max(count - 1, 1));
+        const ry = rx * 0.55;
+        const color = COLORS[i % COLORS.length];
+        const angle = PHASES[i % PHASES.length] + (time * 0.2) / (1 + i * 0.6);
+        const at = (a) => [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry];
+        ctx.strokeStyle = "rgba(156, 207, 255, 0.25)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+        ctx.stroke();
+        for (let k = 1; k < 22; k++) dot(...at(angle - k * 0.022), 2, color, 0.5 * (1 - k / 22));
+        const [x, y] = at(angle);
+        dot(x, y, 14, color, 0.2);
+        dot(x, y, system ? 8 : 5, color);
+        if (system) {
+          const half = ctx.measureText(names[i]).width / 2 + 6;
+          ctx.fillStyle = "#e5f2fc";
+          ctx.fillText(names[i], Math.min(Math.max(x, half), w - half), y + 24);
+        }
+      }
+    };
+
     new ResizeObserver(() => {
       const dpr = devicePixelRatio || 1;
       w = canvas.clientWidth;
@@ -75,19 +86,16 @@ if (!localStorage.getItem("sp-space-default")) {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(time);
+      draw();
     }).observe(canvas);
+    document.fonts.ready.then(draw);
 
     if (reduced) return;
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
     skies.push((dt) => {
       if (!visible) return;
       time += dt;
-      if (time > nextMeteor) {
-        meteor = { t: time, x: 0.4 + Math.random() * 0.6, y: Math.random() * 0.35 };
-        nextMeteor = time + 3 + Math.random() * 4;
-      }
-      draw(time);
+      draw();
     });
 
     const button = document.createElement("button");
@@ -115,10 +123,8 @@ if (!localStorage.getItem("sp-space-default")) {
   const loop = (now) => {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    // a paused reload still needs the warp-in finished
     if (!paused) skies.forEach((step) => step(dt));
     requestAnimationFrame(loop);
   };
-  if (paused) skies.forEach((step) => step(2));
   requestAnimationFrame(loop);
 })();
