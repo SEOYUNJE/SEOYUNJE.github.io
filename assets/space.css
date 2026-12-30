@@ -200,8 +200,7 @@ h3,
   background: var(--global-theme-color);
   box-shadow: 0 0 0 6px rgba(36, 150, 237, 0.25);
 }
-.sp-route time,
-.sp-log time {
+.sp-route time {
   display: block;
   color: var(--global-text-color-light);
   font-size: 0.875rem;
@@ -213,6 +212,9 @@ h3,
   font-size: 1.1rem;
 }
 
+.sp-log li > b {
+  font-weight: 700;
+}
 .sp-log {
   padding: 0;
   list-style: none;

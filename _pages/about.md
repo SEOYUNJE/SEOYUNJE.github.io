@@ -35,11 +35,34 @@ permalink: /
 
 <p>흉부 X-ray 질환 분류와 내시경 병변 검출을 다뤄 왔고, 졸업작품 DeepGuard에서는 딥페이크 탐지 모델의 구조 설계와 서빙을 담당했습니다. Hugging Face에 공개한 딥페이크 탐지 모델 8개는 최근 30일 동안 <a href="https://huggingface.co/KoreaPeter">21만 번 넘게 다운로드</a>됐고, Kaggle에서는 Competitions Expert, Notebooks Expert입니다.</p>
 
-<p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>, 논문 공부는 <a href="{{ '/blog/' | relative_url }}">Paper Study</a>에서 볼 수 있습니다.</p>
+<h2>Vision</h2>
+<p>정답만 내는 모델이 아니라 <b>근거를 함께 보여주는 Medical AI</b>를 만들고 싶습니다.</p>
+<ul>
+  <li><b>설명 가능하게</b>: 어디를 보고 왜 그렇게 판단했는지 드러내기</li>
+  <li><b>검증 가능하게</b>: 의료진이 결과를 확인하고 바로잡을 수 있게 하기</li>
+  <li><b>재현 가능하게</b>: 코드와 모델을 공개해 누구나 다시 돌려볼 수 있게 하기</li>
+</ul>
 
-<h2>Paper Study</h2>
+<h2>연구와 프로젝트</h2>
 <ul class="sp-log">
-{% for post in site.posts limit: 3 %}
-  <li><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y.%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-{% endfor %}
+  <li><b>내시경</b><span>위·대장 병변 검출. RGB superposition 전처리로 mAP@50 0.683 → 0.956</span></li>
+  <li><b>흉부 X-ray</b><span>NIH·PadChest 약 6만 장, 10개 질환 계층 분류와 Grad-CAM 병변 위치 시각화</span></li>
+  <li><b>DeepGuard</b><span>Multi-Scale EfficientNet + GCViT 딥페이크 탐지 구조 설계와 추론 API·서빙 (졸업작품, 팀)</span></li>
+  <li><b>DeepClip</b><span>얼굴 4개 부위 × 흔적 5종, 점수 20개로 위조 위치와 유형 설명</span></li>
+</ul>
+<p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>에서 볼 수 있습니다.</p>
+
+<h2>수상</h2>
+<ul class="sp-log">
+  <li><b>Silver</b><span>HMS Harmful Brain Activity Classification · 57 / 2,767</span></li>
+  <li><b>Bronze</b><span>CMI Detect Behavior with Sensor Data · 206 / 2,657</span></li>
+  <li><b>Bronze</b><span>Enefit Predict Energy Behavior of Prosumers · 253 / 2,731</span></li>
+  <li><b>Gold</b><span>Kaggle Notebook: GAN with tabular data</span></li>
+</ul>
+
+<h2>기술</h2>
+<ul class="sp-log">
+  <li><b>모델</b><span>PyTorch, PyTorch Lightning, TensorFlow</span></li>
+  <li><b>실험 관리</b><span>Weights &amp; Biases</span></li>
+  <li><b>배포</b><span>Docker, FastAPI, Git/GitHub</span></li>
 </ul>
