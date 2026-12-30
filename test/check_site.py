@@ -35,6 +35,9 @@ def check_build(site):
     pdf = site / "assets/pdf/cv.pdf"
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
+    flat = " ".join(text.split())
+    assert all(k in flat for k in ("ChestXray Atlas", "GI Lesion Detection", "Vision-Language-Action", "Physical AI", "timm", "top 2.06%")), "CV out of date"
+    assert "Explainable AI" not in flat, "stale research interest"
     assert "Materials Science" in text and "Mar. 2025 – Feb. 2027" in text, "CV education history"
     assert all(k in text for k in ("pip install deepclip", "pip install deepguard", "MCP", "Celeb-DF")), "CV open source"
     assert "Research Experience" in text and "BILab" in text, "CV research experience"

@@ -69,7 +69,7 @@ def body():
         heading("Research Experience"),
         entry("BILab, Seoul National University", "Seoul, South Korea", "Research Intern", "Jul. 2026 – Dec. 2026"),
         heading("Research Interests"),
-        "<div>Medical AI, Computer Vision, Deep Learning, Explainable AI</div>",
+        "<div>Medical Image Analysis, Medical Vision-Language Models, Vision-Language-Action Models, Physical AI for examination and surgical robotics</div>",
         heading("Projects"),
         entry("Explainable Deepfake Detection (DeepGuard)", link(GH + "HanMoonSub/DeepGuard", "GitHub"),
               "Senior Graduation Project | Team Member (AI Engineering)", "Sep. 2025 – Present", [
@@ -80,24 +80,25 @@ def body():
               "Personal", "", [
                   "CLIP-based model scoring 20 artifacts (4 face regions × 5 types) to explain where and how a face is forged.",
               ]),
-        entry("Endoscope Lesion Detection", link(GH + "SEOYUNJE/GI-Lesion-Detection", "GitHub"),
+        entry("GI Lesion Detection", link(GH + "SEOYUNJE/GI-Lesion-Detection", "GitHub"),
               "Personal", "Nov. 2024 – Mar. 2025", [
-                  "Compared 1-stage (YOLO11, RT-DETR) and 2-stage (Faster R-CNN, Cascade MViTv2) detectors for gastric and colon lesions.",
+                  "Compared 1-stage (YOLO11, RT-DETR, EfficientDet) and 2-stage (Faster R-CNN, Cascade MViTv2) detectors for gastric and colon lesions.",
                   "WBF ensemble: mAP@50 +0.05, mAP@75 +0.075; confidence calibration: mAP@50 0.735 → 0.753.",
                   "RGB superposition preprocessing: mAP@50 0.683 → 0.956, mAP@75 0.334 → 0.897.",
               ]),
-        entry("Chest X-ray Disease Classification", link(GH + "SEOYUNJE/ChestXray-Atlas", "GitHub"),
+        entry("ChestXray Atlas: Hierarchy-Aware Lung Disease Classification", link(GH + "SEOYUNJE/ChestXray-Atlas", "GitHub"),
               "Personal", "Jun. 2024 – Oct. 2024", [
                   "Built a curated CXR dataset of about 60k images (10 disease categories) from NIH and PadChest.",
                   "Designed hierarchical classification with a hybrid CNN-Transformer and Grad-CAM localization.",
+                  "Applied lung-field ROI cropping and supervised contrastive pre-training.",
               ]),
         heading("Awards"),
         entry("Kaggle Competitions Expert — 1 Silver, 2 Bronze", link(KAGGLE, "Kaggle")),
-        entry("HMS – Harmful Brain Activity Classification [Silver, 57th / 2,767]", "",
+        entry("HMS – Harmful Brain Activity Classification [Silver, 57th / 2,767, top 2.06%]", "",
               "Harvard Medical School | EEG classification of 6 harmful brain activity patterns"),
-        entry("CMI – Detect Behavior with Sensor Data [Bronze, 206th / 2,657]", "",
+        entry("CMI – Detect Behavior with Sensor Data [Bronze, 206th / 2,657, top 7.75%]", "",
               "Child Mind Institute | Wearable time series for body-focused repetitive behaviors"),
-        entry("Enefit – Predict Energy Behavior of Prosumers [Bronze, 253rd / 2,731]", "",
+        entry("Enefit – Predict Energy Behavior of Prosumers [Bronze, 253rd / 2,731, top 9.26%]", "",
               "Enefit | Energy consumption and production forecasting"),
         entry("Kaggle Notebooks Expert — 1 Gold, 30 Bronze"),
         heading("Open Source"),
@@ -117,8 +118,9 @@ def body():
             "4 Spaces: image detection, video detection, XAI visualization and DeepClip demos.",
         ]),
         heading("Skills"),
-        "<ul><li>Frameworks: PyTorch, PyTorch Lightning, TensorFlow</li><li>MLOps: Weights &amp; Biases</li>"
-        "<li>Deployment: Docker, FastAPI, Git/GitHub</li></ul>",
+        "<ul><li>Language: Python</li><li>Deep Learning: PyTorch, PyTorch Lightning, TensorFlow, timm</li>"
+        "<li>Serving: FastAPI, Docker, MCP, PyPI, Hugging Face Spaces</li>"
+        "<li>Tooling: Weights &amp; Biases, Git, GitHub</li></ul>",
         heading("Languages"),
         entry("TOEIC 875", sub="Test date", when="Feb. 28, 2026"),
         entry("TEPS 351", sub="Test date", when="Aug. 22, 2026"),
