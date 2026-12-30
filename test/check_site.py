@@ -154,12 +154,19 @@ def check_english(site):
         assert numbers[0] == numbers[1], f"numbers differ: /{en}"
 
 
-def check_deep_space(site):
+def check_orbit(site):
     css = (site / "assets/space.css").read_text()
-    assert 'html[data-theme="dark"] body::before' in css, "no deep space backdrop"
-    assert "sp-space-default" in (site / "assets/space.js").read_text(), "dark is not the default"
+    js = (site / "assets/space.js").read_text()
+    assert "sp-space-default" in js, "dark is not the default"
+    assert ".sp-repos" in js, "planets are not read from the project list"
+    assert "#1d63ed" in css and "#2496ed" in css and "#06222b" not in css, "Docker blue palette lost"
+    assert "#7ee0c3" not in css + js, "teal left over from the mock"
+    for path in ("index.html", "en/index.html"):
+        html = (site / path).read_text()
+        assert 'class="sp-system"' in html, f"no orbit around the photo: {path}"
+        assert "sp-planet" not in html, f"old planet horizon left: {path}"
 
 
 if __name__ == "__main__":
-    (check_build(Path(sys.argv[1])), check_english(Path(sys.argv[1])), check_deep_space(Path(sys.argv[1]))) if len(sys.argv) > 1 else check_sources()
+    (check_build(Path(sys.argv[1])), check_english(Path(sys.argv[1])), check_orbit(Path(sys.argv[1]))) if len(sys.argv) > 1 else check_sources()
     print("ok")

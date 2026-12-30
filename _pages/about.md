@@ -6,7 +6,6 @@ permalink: /
 
 <div class="sp-hero sp-about">
   <canvas class="sp-stars" aria-hidden="true"></canvas>
-  <div class="sp-planet" aria-hidden="true"></div>
   <a class="sp-lang" href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">English</a>
   <div class="sp-hero-inner">
     <div>
@@ -20,7 +19,9 @@ permalink: /
         <li><a href="mailto:seoyunje2001@gmail.com"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> seoyunje2001@gmail.com</a></li>
       </ul>
     </div>
-    <img class="sp-porthole" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="서윤제 프로필 사진" width="430" height="512">
+    <div class="sp-system">
+      <img class="sp-porthole" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="서윤제 프로필 사진" width="430" height="512">
+    </div>
   </div>
 </div>
 

@@ -19,7 +19,6 @@ pagination:
 <!-- paginated pages can't use include_relative -->
 <div class="sp-hero">
   <canvas class="sp-stars" aria-hidden="true"></canvas>
-  <div class="sp-planet" aria-hidden="true"></div>
   <div class="sp-hero-inner">
     <h1>Paper Study</h1>
   </div>
