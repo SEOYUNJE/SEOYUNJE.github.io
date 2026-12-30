@@ -212,6 +212,20 @@ h3,
   font-size: 1.1rem;
 }
 
+.pf-table {
+  overflow-x: auto;
+}
+.pf-table table {
+  width: 100%;
+  min-width: 36rem;
+}
+.pf-table :is(th, td) {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  text-align: left;
+  vertical-align: top;
+  word-break: keep-all;
+}
 .sp-log li > b {
   font-weight: 700;
 }

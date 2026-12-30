@@ -52,12 +52,39 @@ permalink: /
 <p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>에서 볼 수 있습니다.</p>
 
 <h2>수상</h2>
-<ul class="sp-log">
-  <li><b>Silver</b><span>HMS Harmful Brain Activity Classification · 57 / 2,767</span></li>
-  <li><b>Bronze</b><span>CMI Detect Behavior with Sensor Data · 206 / 2,657</span></li>
-  <li><b>Bronze</b><span>Enefit Predict Energy Behavior of Prosumers · 253 / 2,731</span></li>
-  <li><b>Gold</b><span>Kaggle Notebook: GAN with tabular data</span></li>
-</ul>
+<div class="pf-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">대회</th>
+        <th scope="col">주최</th>
+        <th scope="col">내용</th>
+        <th scope="col">결과</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>HMS – Harmful Brain Activity Classification</td>
+        <td>Harvard Medical School</td>
+        <td>중환자실 환자의 EEG와 스펙트로그램으로 6가지 유해 뇌 활동 분류</td>
+        <td><b>Silver</b> · 57 / 2,767 (상위 2.06%)</td>
+      </tr>
+      <tr>
+        <td>Detect Behavior with Sensor Data</td>
+        <td>Child Mind Institute</td>
+        <td>손목 착용 센서 시계열로 신체 중심 반복 행동(BFRB) 탐지</td>
+        <td><b>Bronze</b> · 206 / 2,657 (상위 7.75%)</td>
+      </tr>
+      <tr>
+        <td>Enefit – Predict Energy Behavior of Prosumers</td>
+        <td>Eesti Energia (Enefit)</td>
+        <td>기상 예보와 전력 단가로 태양광 프로슈머의 발전·소비량 예측</td>
+        <td><b>Bronze</b> · 253 / 2,731 (상위 9.26%)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Kaggle Notebooks에서는 <b>Gold</b> 1개를 받았습니다 (GAN with tabular data).</p>
 
 <h2>기술</h2>
 <ul class="sp-log">

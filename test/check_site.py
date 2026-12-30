@@ -61,6 +61,10 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    table = re.search(r'<div class="pf-table"[^>]*>\s*<table>(.*?)</table>', about, re.S)
+    assert table, "no awards table"
+    assert re.findall(r"<th[^>]*>(.*?)</th>", table[1]) == ["대회", "주최", "내용", "결과"], "awards columns"
+    assert table[1].count("<tr>") == 4 and "상위 2.06%" in table[1], "awards rows"
     assert "AI / ML Engineer, Contributing on Medical Domain" in about and "SEO YUN JE ·" not in about, "hero copy"
     assert "2027년 2월 졸업 예정" in about and "2025.03 – 2027.02" in about, "graduation date"
     assert "4학년" not in about and "21만" not in about, "stale About text"
