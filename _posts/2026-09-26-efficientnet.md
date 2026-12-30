@@ -4,7 +4,11 @@ title: "EfficientNet"
 date: 2026-09-26
 categories: ["Deep Learning"]
 description: "Rethinking Model Scaling for CNNs"
+toc:
+  sidebar: left
 ---
+
+{% include_relative _toc.liquid %}
 
 Tan & Le, ICML 2019 · [논문](https://arxiv.org/abs/1905.11946)
 

@@ -87,6 +87,10 @@ def check_build(site):
     assert (site / "assets/video/vit.mp4").stat().st_size < 2_000_000, "video too big"
     assert len(re.findall(r'<img\b[^>]*loading="lazy"', gcvit)) >= 3, "no lazy images"
     assert all(" height=" in i for i in re.findall(r"<img\b[^>]*shields.io/github/stars[^>]*>", pages["projects/index.html"])), "unsized badge"
+    for path in built:
+        assert 'id="toc-sidebar"' in path.read_text(), f"no TOC: {path.parent.name}"
+        assert re.search(r'<details class="pf-toc">.*?<a href="#', path.read_text(), re.S), f"no mobile TOC: {path.parent.name}"
+    assert cv.count('class="pf-btn"') == 2, "unstyled CV buttons"
     for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 
