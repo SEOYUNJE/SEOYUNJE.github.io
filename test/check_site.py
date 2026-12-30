@@ -63,7 +63,7 @@ def check_build(site):
     assert not (site / "_hero.html").exists()
     intro = about[about.index(">About me<") : about.index(">AI 프로젝트<")]
     assert all(k in intro for k in ("의료 AI 엔지니어", "의료 VLM", "VLA", "Physical AI", "수술 로봇", "의료 취약", "환원")) and "설명 가능" not in intro and "<ul" not in intro, "goal-driven intro"
-    assert "의료 데이터" in intro and "딥페이크" not in intro and "DeepGuard" not in intro, "medical-only intro"
+    assert "흉부 X-ray" in intro and "내시경" in intro and "의료 데이터로는" not in intro and "딥페이크" not in intro and "DeepGuard" not in intro, "medical-only intro"
     assert 'class="sp-intro"' in intro and len(" ".join(re.sub("<[^>]+>", "", intro).split())) < 460, "scannable intro"
     assert "서윤제입니다" not in intro, "first-person intro left"
     repos = re.findall(r'<li>\s*<b><a href="https://github.com/[^"]+"[^>]*>([^<]+)</a></b>', about)
