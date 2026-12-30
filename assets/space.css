@@ -311,6 +311,21 @@ html[data-theme="dark"] .sp-planet {
   align-items: center;
   gap: 0.25rem 0.75rem;
 }
+.sp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-projects .sp-tags li {
+  padding: 0 0.6rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-theme-color);
+  font-size: 0.75rem;
+}
 .sp-projects p {
   margin: 0.25rem 0 0;
 }

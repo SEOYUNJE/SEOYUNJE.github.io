@@ -1,8 +1,9 @@
 ---
 layout: page
-title: Endoscope Object Detection
-description: Gastroscopy & Colonoscopy Object Detection 1Stage, 2Stage Model with Detectron2, Yolo, EfficientDet
-repo: SEOYUNJE/Endoscope-Object-Detection
+title: GI Lesion Detection
+description: GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 & EfficientDet.
+repo: SEOYUNJE/GI-Lesion-Detection
+topics: [endoscopy, object-detection, ensemble-learning]
 importance: 4
-redirect: https://github.com/seoyunje/Endoscope-object-detection
+redirect: https://github.com/SEOYUNJE/GI-Lesion-Detection
 ---

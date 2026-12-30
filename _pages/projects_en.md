@@ -14,6 +14,11 @@ description: Projects and Kaggle record of Yunje Seo
     <div class="sp-title">
       <h2><a href="{{ project.redirect }}">{{ project.title }}</a></h2>
       <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars" height="20">
+      <ul class="sp-tags" aria-label="topics" lang="en">
+        {% for topic in project.topics %}
+          <li>{{ topic }}</li>
+        {% endfor %}
+      </ul>
     </div>
     <p lang="en">{{ project.description | escape }}</p>
   </li>
