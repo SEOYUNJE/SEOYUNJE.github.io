@@ -34,7 +34,7 @@ permalink: /
 <div class="sp-intro">
   <p><b>의료 AI 엔지니어</b>를 목표로, 의료 영상을 읽는 딥러닝 모델을 만듭니다.</p>
 
-  <p>흉부 X-ray 질환 분류와 위·대장 내시경 병변 검출을 다뤘고, 딥페이크 탐지 라이브러리 <span translate="no">DeepGuard</span>를 <span translate="no">PyPI</span>와 <span translate="no">Hugging Face</span>에 배포까지 했습니다.</p>
+  <p>의료 데이터로는 흉부 X-ray와 위·대장 내시경 영상을 다뤘습니다. 흉부 X-ray에서는 질환 분류를, 내시경에서는 병변 검출을 해왔습니다.</p>
 
   <p>지금 관심 분야는 <b>의료 영상 분석</b>과 <b>의료 VLM</b>(Vision-Language Model)입니다. 영상과 임상 언어를 함께 이해하는 모델로 의료진의 판독과 의사결정을 돕고 싶습니다.</p>
 
