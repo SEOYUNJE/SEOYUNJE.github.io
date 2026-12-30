@@ -61,6 +61,9 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    intro = about[about.index(">About me<") : about.index(">AI 프로젝트<")]
+    assert all(f"<b>{k}</b>" in intro for k in ("의료 영상 분석", "컴퓨터 비전", "설명 가능한 AI")), "research areas"
+    assert "서윤제입니다" not in intro, "first-person intro left"
     repos = re.findall(r'<li>\s*<b><a href="https://github.com/[^"]+"[^>]*>([^<]+)</a></b>', about)
     assert repos == ["Endoscope-Object-Detection", "Lung-Image-Analysis", "DeepGuard", "DeepClip"], f"repo rows: {repos}"
     table = re.search(r'<div class="pf-table"[^>]*>\s*<table>(.*?)</table>', about, re.S)
