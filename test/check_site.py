@@ -149,6 +149,12 @@ def check_english(site):
         assert numbers[0] == numbers[1], f"numbers differ: /{en}"
 
 
+def check_deep_space(site):
+    css = (site / "assets/space.css").read_text()
+    assert 'html[data-theme="dark"] body::before' in css, "no deep space backdrop"
+    assert "sp-space-default" in (site / "assets/space.js").read_text(), "dark is not the default"
+
+
 if __name__ == "__main__":
-    (check_build(Path(sys.argv[1])), check_english(Path(sys.argv[1]))) if len(sys.argv) > 1 else check_sources()
+    (check_build(Path(sys.argv[1])), check_english(Path(sys.argv[1])), check_deep_space(Path(sys.argv[1]))) if len(sys.argv) > 1 else check_sources()
     print("ok")

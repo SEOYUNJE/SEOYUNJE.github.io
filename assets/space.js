@@ -1,3 +1,9 @@
+// Dark is the default once; the theme toggle still wins afterwards
+if (!localStorage.getItem("sp-space-default")) {
+  localStorage.setItem("sp-space-default", "1");
+  if (typeof setThemeSetting === "function") setThemeSetting("dark");
+}
+
 // Drifting star field with occasional meteors.
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
