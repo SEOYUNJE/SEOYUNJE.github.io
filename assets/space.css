@@ -150,6 +150,16 @@ h3,
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+.sp-links a:has(svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.sp-links svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
 .sp-porthole {
   width: 100%;
   height: auto;
@@ -190,8 +200,7 @@ h3,
   background: var(--global-theme-color);
   box-shadow: 0 0 0 6px rgba(36, 150, 237, 0.25);
 }
-.sp-route time,
-.sp-log time {
+.sp-route time {
   display: block;
   color: var(--global-text-color-light);
   font-size: 0.875rem;
@@ -203,6 +212,9 @@ h3,
   font-size: 1.1rem;
 }
 
+.sp-log li > b {
+  font-weight: 700;
+}
 .sp-log {
   padding: 0;
   list-style: none;

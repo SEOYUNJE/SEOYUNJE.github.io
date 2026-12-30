@@ -35,7 +35,7 @@ def check_build(site):
     pdf = site / "assets/pdf/cv.pdf"
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
-    assert "Materials Science" in text and "Mar. 2025 – Dec. 2026" in text, "CV education history"
+    assert "Materials Science" in text and "Mar. 2025 – Feb. 2027" in text, "CV education history"
     assert all(k in text for k in ("pip install deepclip", "pip install deepguard", "MCP", "Celeb-DF")), "CV open source"
     assert "Research Experience" in text and "BILab" in text, "CV research experience"
     assert all(d in text for d in ("Feb. 28, 2026", "Aug. 22, 2026", "Aug. 18, 2026")), "CV language dates"
@@ -51,9 +51,6 @@ def check_build(site):
     for repo in REPOS:
         assert f"github.com/{repo}".lower() in pages["projects/index.html"].lower(), f"no project: {repo}"
     assert "kaggle.com/seoyunje" in pages["projects/index.html"]
-    for name, html in pages.items():
-        assert "mailto:" not in html.split("<script")[0] and "seoyunje2001@gmail.com" not in html, f"raw email: {name}"
-    assert "al-email-protect" in pages["index.html"]
     assert (site / "assets/img/prof_pic.jpg").is_file()
     for name, html in {**pages, "cv/index.html": cv}.items():
         assert 'class="sp-hero' in html and "<canvas" in html, f"no space hero: {name}"
@@ -64,6 +61,18 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    assert "2027년 2월 졸업 예정" in about and "2025.03 – 2027.02" in about, "graduation date"
+    assert "4학년" not in about and "21만" not in about, "stale About text"
+    main = about[about.index('role="main"') : about.index("<footer")]
+    heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
+    assert heads == ["Journey", "About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
+    assert "Paper Study" not in main, "Paper Study still on About"
+    nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
+    assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"
+    assert 'href="mailto:seoyunje2001@gmail.com"' in about, "no mail link"
+    links = re.search(r'<ul class="sp-links">(.*?)</ul>', about, re.S)[1]
+    for label in ("GitHub", "Kaggle", "Hugging Face", "seoyunje2001@gmail.com"):
+        assert re.search(rf'<svg[^>]*aria-hidden="true"[^>]*>(?:(?!</a>).)*</svg>\s*{label}</a>', links, re.S), f"no logo: {label}"
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"

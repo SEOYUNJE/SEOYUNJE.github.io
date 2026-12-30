@@ -63,7 +63,7 @@ def body():
         f"<header><h1>Yunje <b>Seo</b></h1>{links}</header>",
         heading("Education"),
         entry("Chungbuk National University", "Cheongju, South Korea",
-              "B.S. in Software, Artificial Intelligence Major · GPA 4.14 / 4.5", "Mar. 2025 – Dec. 2026"),
+              "B.S. in Software, Artificial Intelligence Major · GPA 4.14 / 4.5", "Mar. 2025 – Feb. 2027 (expected)"),
         entry("Chungbuk National University", "Cheongju, South Korea",
               "Department of Materials Science and Engineering", "2020 – Dec. 2023"),
         heading("Research Experience"),
