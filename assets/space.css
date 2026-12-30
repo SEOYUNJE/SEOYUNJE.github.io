@@ -84,12 +84,12 @@ html[data-theme="dark"] body::before {
   background: var(--sp-ion);
 }
 
-/* Hero: star field over a planet horizon; the page below is the planet */
+/* Hero: projects orbit the portrait */
 .sp-hero {
   position: relative;
   width: 100vw;
   margin: -3rem 0 2rem calc(50% - 50vw);
-  padding: 4rem 1rem 6rem;
+  padding: 4rem 1rem 3.5rem;
   overflow: hidden;
   background: radial-gradient(120% 90% at 75% 100%, #0b2b8f 0%, var(--sp-void) 65%);
   color: var(--sp-frost);
@@ -99,19 +99,6 @@ html[data-theme="dark"] body::before {
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.sp-planet {
-  position: absolute;
-  top: calc(100% - 48px);
-  left: -50%;
-  width: 200%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--global-bg-color);
-  border-top: 2px solid var(--sp-ion);
-  box-shadow:
-    0 -6px 24px rgba(36, 150, 237, 0.75),
-    0 -24px 90px rgba(29, 99, 237, 0.6);
 }
 .sp-hero-inner {
   position: relative;
@@ -141,12 +128,6 @@ html[data-theme="dark"] .sp-hero {
   /* fade into the page backdrop, no seam */
   mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
 }
-html[data-theme="dark"] .sp-planet {
-  box-shadow:
-    0 -6px 24px rgba(36, 150, 237, 0.8),
-    0 -28px 100px rgba(130, 80, 223, 0.55);
-}
-
 /* About me: break Korean on word boundaries */
 .sp-intro p {
   word-break: keep-all;
@@ -159,8 +140,8 @@ html[data-theme="dark"] .sp-planet {
 /* About hero */
 .sp-about .sp-hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
   align-items: center;
 }
 .sp-about h1 {
@@ -198,15 +179,21 @@ html[data-theme="dark"] .sp-planet {
   height: 1.1em;
   fill: currentColor;
 }
+.sp-system {
+  display: grid;
+  place-items: center;
+  height: 340px;
+}
 .sp-porthole {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 430 / 512;
+  width: 150px;
+  height: 150px;
   object-fit: cover;
-  border-radius: 46% / 40%;
-  border: 8px solid #c9d8f5;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  border: 4px solid #c9d8f5;
   outline: 3px solid var(--sp-docker);
-  outline-offset: 6px;
+  outline-offset: 5px;
+  box-shadow: 0 0 60px 14px rgba(36, 150, 237, 0.55);
 }
 
 /* Flight path: a real sequence, so it reads as one */
@@ -337,18 +324,25 @@ html[data-theme="dark"] .sp-planet {
   margin-top: 0;
 }
 
-@media (max-width: 700px) {
-  .sp-hero {
-    padding-top: 2.5rem;
-  }
+@media (max-width: 900px) {
   .sp-about .sp-hero-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
-  .sp-porthole {
+  .sp-system {
     order: -1;
-    width: 130px;
-    border-width: 5px;
+    height: 230px;
+  }
+  .sp-porthole {
+    width: 96px;
+    height: 96px;
+    border-width: 3px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sp-hero {
+    padding-top: 2.5rem;
   }
   .sp-route {
     grid-template-columns: minmax(0, 1fr);
@@ -373,7 +367,7 @@ html[data-theme="dark"] .sp-planet {
 .sp-pause {
   position: absolute;
   right: 1rem;
-  bottom: 3.25rem;
+  bottom: 0.75rem;
   padding: 0.25rem 0.75rem;
   border: 1px solid rgba(229, 242, 252, 0.4);
   border-radius: 999px;
@@ -387,9 +381,6 @@ html[data-theme="dark"] .sp-planet {
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sp-porthole {
-    animation: sp-float 7s ease-in-out infinite;
-  }
   /* ship travels from the first waypoint to the current one */
   .sp-route::after {
     content: "";
@@ -407,11 +398,6 @@ html[data-theme="dark"] .sp-planet {
   }
   .sp-route li:last-child::before {
     animation: sp-ping 2s ease-out infinite;
-  }
-}
-@keyframes sp-float {
-  50% {
-    transform: translateY(-10px) rotate(1.5deg);
   }
 }
 @keyframes sp-fly {
@@ -440,7 +426,6 @@ html[data-theme="dark"] .sp-planet {
     box-shadow: 0 0 0 14px rgba(36, 150, 237, 0);
   }
 }
-html.sp-paused .sp-porthole,
 html.sp-paused .sp-route::after,
 html.sp-paused .sp-route li:last-child::before {
   animation-play-state: paused;
