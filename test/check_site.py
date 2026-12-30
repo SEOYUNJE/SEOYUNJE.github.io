@@ -35,7 +35,7 @@ def check_build(site):
     pdf = site / "assets/pdf/cv.pdf"
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
-    assert "Materials Science" in text and "Mar. 2025 – Dec. 2026" in text, "CV education history"
+    assert "Materials Science" in text and "Mar. 2025 – Feb. 2027" in text, "CV education history"
     assert all(k in text for k in ("pip install deepclip", "pip install deepguard", "MCP", "Celeb-DF")), "CV open source"
     assert "Research Experience" in text and "BILab" in text, "CV research experience"
     assert all(d in text for d in ("Feb. 28, 2026", "Aug. 22, 2026", "Aug. 18, 2026")), "CV language dates"
@@ -61,6 +61,8 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    assert "2027년 2월 졸업 예정" in about and "2025.03 – 2027.02" in about, "graduation date"
+    assert "4학년" not in about and "21만" not in about, "stale About text"
     main = about[about.index('role="main"') : about.index("<footer")]
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
     assert heads == ["Journey", "About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
