@@ -31,7 +31,7 @@ def check_sources():
 def check_build(site):
     assert not (site / "test").exists(), "test/ published"
     cv = (site / "cv/index.html").read_text()
-    assert "assets/pdf/cv.pdf" in cv and 'class="pf-side"' in cv, "no CV page"
+    assert "assets/pdf/cv.pdf" in cv, "no CV page"
     pdf = site / "assets/pdf/cv.pdf"
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     assert "Education" in text and "Awards" in text, "CV sections missing"
@@ -55,16 +55,52 @@ def check_build(site):
         assert "mailto:" not in html.split("<script")[0] and "seoyunje2001@gmail.com" not in html, f"raw email: {name}"
     assert "al-email-protect" in pages["index.html"]
     assert (site / "assets/img/prof_pic.jpg").is_file()
-    assert (site / "assets/img/banner.svg").is_file()
-    for name in ("index.html", "projects/index.html"):
-        assert 'class="pf-side"' in pages[name], f"no sidebar: {name}"
-        assert "banner.svg" in pages[name], f"no banner: {name}"
-    assert not (site / "_sidebar.html").exists()
+    for name, html in {**pages, "cv/index.html": cv}.items():
+        assert 'class="sp-hero' in html and "<canvas" in html, f"no space hero: {name}"
+        assert "banner.svg" not in html and "pf-side" not in html, f"old layout: {name}"
+    about = pages["index.html"]
+    assert 'class="sp-porthole"' in about and "prof_pic.jpg" in about, "no porthole photo"
+    route = re.search(r'<ol class="sp-route">(.*?)</ol>', about, re.S)
+    assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
+    assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
+    assert not (site / "_hero.html").exists()
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
+    assert len(re.findall(r'<div class="pf-table">\s*<table', projects)) == 4, "unwrapped table"
+    assert "<h1" in cv, "no CV heading"
+    gcvit = (site / "blog/2025/gc-vit/index.html").read_text()
+    assert len(re.findall(r"<h1[ >]", gcvit)) == 1, "duplicate h1: gc-vit"
+    assert all(" alt=" in img for img in re.findall(r"<img\b[^>]*>", gcvit)), "img without alt: gc-vit"
+    post = "blog/2025/gc-vit/index.html"
+    for name in ("index.html", "blog/index.html", "projects/index.html", "cv/index.html", post):
+        html = (site / name).read_text()
+        assert 'property="og:title"' in html, f"no OG tags: {name}"
+        assert 'property="og:image" content="https://seoyunje.github.io/assets/img/og.png"' in html, f"no OG image: {name}"
+        for img in re.findall(r"<img\b[^>]*>", html):
+            if 'src="/assets/' in img:
+                assert " width=" in img and " height=" in img, f"unsized image: {name}: {img}"
+    assert (site / "assets/img/og.png").is_file(), "no og.png"
+    local = [i for i in re.findall(r"<img\b[^>]*>", gcvit) if 'src="/assets/' in i]
+    assert all("max-width: 100%" in i for i in local), "post image overflows on mobile"
+    assert "vit_gif.gif" not in gcvit, "heavy GIF"
+    video = re.search(r"<video\b[^>]*>", gcvit)
+    assert video and "controls" in video[0] and "autoplay" not in video[0], "video controls"
+    assert (site / "assets/video/vit.mp4").stat().st_size < 2_000_000, "video too big"
+    assert len(re.findall(r'<img\b[^>]*loading="lazy"', gcvit)) >= 3, "no lazy images"
+    assert all(" height=" in i for i in re.findall(r"<img\b[^>]*shields.io/github/stars[^>]*>", pages["projects/index.html"])), "unsized badge"
+    for path in built:
+        assert 'id="toc-sidebar"' in path.read_text(), f"no TOC: {path.parent.name}"
+        assert re.search(r'<details class="pf-toc">.*?<a href="#', path.read_text(), re.S), f"no mobile TOC: {path.parent.name}"
+    assert cv.count('class="pf-btn"') == 2, "unstyled CV buttons"
+    for path in [site / "index.html", site / "blog/index.html", site / "cv/index.html", *built]:
+        html = path.read_text()
+        assert "/assets/a11y.css" in html and "/assets/a11y.js" in html, f"no a11y assets: {path}"
+        assert "/assets/space.css" in html and "/assets/space.js" in html, f"no theme: {path}"
+    for img in re.findall(r'<img\b[^>]*src="/assets/[^>]*>', gcvit):
+        assert len(re.search(r'alt="([^"]*)"', img)[1]) > 20, f"vague alt: {img}"
     for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 

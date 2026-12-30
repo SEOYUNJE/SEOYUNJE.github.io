@@ -1,0 +1,57 @@
+/* Links in running text must not rely on color alone */
+[role="main"] p a,
+[role="main"] td a,
+[role="main"] li a,
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* 4.5:1 for muted text */
+:root {
+  --global-text-color-light: #666;
+}
+html[data-theme="dark"] {
+  --global-text-color-light: #a0a0a0;
+}
+.post-meta,
+.post-tags,
+.post-tags a {
+  color: var(--global-text-color-light);
+}
+html[data-theme="dark"] :not(pre) > code {
+  color: #5cc4e0;
+}
+
+pre:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+}
+
+/* Syntax colors with 4.5:1 on the code background */
+html:not([data-theme="dark"]) .highlight :is(.c, .c1, .cm, .bp) {
+  color: #66665a;
+}
+html:not([data-theme="dark"]) .highlight :is(.nb, .mf, .mi) {
+  color: #006680;
+}
+html[data-theme="dark"] .highlight :is(.c, .c1, .cm) {
+  color: #bdbdbd;
+}
+html[data-theme="dark"] .highlight :is(.nf, .nc) {
+  color: #a8ccf5;
+}
+html[data-theme="dark"] .highlight :is(.k, .kn) {
+  color: #a6e060;
+}
+html[data-theme="dark"] .highlight :is(.nb, .bp) {
+  color: #80d8e4;
+}
+html[data-theme="dark"] .highlight :is(.mf, .mi) {
+  color: #a8ccf5;
+}
+html[data-theme="dark"] .highlight .ow {
+  color: #a6e060;
+}
+html[data-theme="dark"] pre.highlight > code {
+  color: #80d8e4;
+}
