@@ -276,8 +276,14 @@ h3,
   margin: 0;
   font-size: 1.35rem;
 }
+.sp-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
 .sp-projects p {
-  margin: 0.25rem 0 0.5rem;
+  margin: 0.25rem 0 0;
 }
 
 [role="main"] h2 {

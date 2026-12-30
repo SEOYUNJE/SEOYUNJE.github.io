@@ -13,9 +13,11 @@ nav_order: 1
 {% assign sorted_projects = site.projects | sort: "importance" %}
 {% for project in sorted_projects %}
   <li>
-    <h2><a href="{{ project.redirect }}">{{ project.title }}</a></h2>
-    <p>{{ project.description }}</p>
-    <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars" height="20">
+    <div class="sp-title">
+      <h2><a href="{{ project.redirect }}">{{ project.title }}</a></h2>
+      <img src="https://img.shields.io/github/stars/{{ project.repo }}?style=social" alt="GitHub stars" height="20">
+    </div>
+    <p lang="en">{{ project.description | escape }}</p>
   </li>
 {% endfor %}
 </ul>

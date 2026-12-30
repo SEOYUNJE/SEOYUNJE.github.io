@@ -95,6 +95,9 @@ def check_build(site):
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
+    assert len(re.findall(r'<div class="sp-title">\s*<h2>.*?</h2>\s*<img[^>]*shields', projects, re.S)) == 4, "stars not beside title"
+    for text in re.findall(r'<span lang="en">(.*?)</span>', pages["index.html"]):
+        assert f'<p lang="en">{text}</p>' in projects, f"description differs from repo About: {text}"
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
     assert len(re.findall(r'<div class="pf-table">\s*<table', projects)) == 4, "unwrapped table"
