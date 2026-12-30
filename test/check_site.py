@@ -91,6 +91,11 @@ def check_build(site):
         assert 'id="toc-sidebar"' in path.read_text(), f"no TOC: {path.parent.name}"
         assert re.search(r'<details class="pf-toc">.*?<a href="#', path.read_text(), re.S), f"no mobile TOC: {path.parent.name}"
     assert cv.count('class="pf-btn"') == 2, "unstyled CV buttons"
+    for path in [site / "index.html", site / "blog/index.html", site / "cv/index.html", *built]:
+        html = path.read_text()
+        assert "/assets/a11y.css" in html and "/assets/a11y.js" in html, f"no a11y assets: {path}"
+    for img in re.findall(r'<img\b[^>]*src="/assets/[^>]*>', gcvit):
+        assert len(re.search(r'alt="([^"]*)"', img)[1]) > 20, f"vague alt: {img}"
     for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 
