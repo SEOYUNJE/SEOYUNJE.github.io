@@ -64,6 +64,9 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    links = re.search(r'<ul class="sp-links">(.*?)</ul>', about, re.S)[1]
+    for label in ("GitHub", "Kaggle", "Hugging Face"):
+        assert re.search(rf'<svg[^>]*aria-hidden="true"[^>]*>(?:(?!</a>).)*</svg>\s*{label}</a>', links, re.S), f"no logo: {label}"
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
