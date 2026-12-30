@@ -1,0 +1,1 @@
+const focusScrollableCode=()=>{for(const e of document.querySelectorAll("pre"))e.scrollWidth>e.clientWidth?e.tabIndex=0:e.removeAttribute("tabindex")};window.addEventListener("load",focusScrollableCode),window.addEventListener("resize",focusScrollableCode);
