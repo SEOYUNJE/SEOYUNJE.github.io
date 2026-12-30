@@ -48,7 +48,7 @@ permalink: /
   <table>
     <thead>
       <tr>
-        <th scope="col">대회</th>
+        <th scope="col">Kaggle 대회</th>
         <th scope="col">주최</th>
         <th scope="col">내용</th>
         <th scope="col">결과</th>
@@ -76,14 +76,10 @@ permalink: /
     </tbody>
   </table>
 </div>
-<p>Kaggle Notebooks에서는 <b>Gold</b> 1개를 받았습니다 (GAN with tabular data).</p>
-
 <h2>기술 스택</h2>
 <ul class="sp-log">
   <li><b>언어</b><span>Python</span></li>
   <li><b>딥러닝</b><span>PyTorch, PyTorch Lightning, TensorFlow, timm</span></li>
-  <li><b>컴퓨터 비전</b><span>OpenCV, Albumentations, Ultralytics (YOLO), Grad-CAM</span></li>
-  <li><b>데이터·평가</b><span>NumPy, pandas, scikit-learn, TorchMetrics</span></li>
   <li><b>서빙·배포</b><span>FastAPI, Docker, MCP, PyPI, Hugging Face Spaces</span></li>
   <li><b>실험·협업</b><span>Weights &amp; Biases, Git, GitHub</span></li>
 </ul>

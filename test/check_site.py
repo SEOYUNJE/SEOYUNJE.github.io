@@ -63,7 +63,7 @@ def check_build(site):
     assert not (site / "_hero.html").exists()
     table = re.search(r'<div class="pf-table"[^>]*>\s*<table>(.*?)</table>', about, re.S)
     assert table, "no awards table"
-    assert re.findall(r"<th[^>]*>(.*?)</th>", table[1]) == ["대회", "주최", "내용", "결과"], "awards columns"
+    assert re.findall(r"<th[^>]*>(.*?)</th>", table[1]) == ["Kaggle 대회", "주최", "내용", "결과"], "awards columns"
     assert table[1].count("<tr>") == 4 and "상위 2.06%" in table[1], "awards rows"
     assert "AI / ML Engineer, Contributing on Medical Domain" in about and "SEO YUN JE ·" not in about, "hero copy"
     assert "2027년 2월 졸업 예정" in about and "2025.03 – 2027.02" in about, "graduation date"
@@ -72,7 +72,9 @@ def check_build(site):
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
     assert heads == ["About me", "연구와 프로젝트", "수상", "기술 스택"], f"about sections: {heads}"
     stack = main[main.index("기술 스택") :]
-    assert all(k in stack for k in ("<b>언어</b>", "Python", "PyTorch", "OpenCV", "FastAPI", "Docker", "MCP")), "tech stack"
+    assert all(k in stack for k in ("<b>언어</b>", "Python", "PyTorch", "FastAPI", "Docker", "MCP")), "tech stack"
+    assert not any(k in stack for k in ("컴퓨터 비전", "데이터·평가")), "removed rows"
+    assert "Kaggle Notebooks에서는" not in main, "notebook line"
     assert "Paper Study" not in main, "Paper Study still on About"
     nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
     assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"
