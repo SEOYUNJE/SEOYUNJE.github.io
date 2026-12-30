@@ -63,7 +63,7 @@ def check_build(site):
     assert not (site / "_hero.html").exists()
     main = about[about.index('role="main"') : about.index("<footer")]
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
-    assert heads == ["비행 경로", "About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
+    assert heads == ["Journey", "About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
     assert "Paper Study" not in main, "Paper Study still on About"
     nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
     assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"
