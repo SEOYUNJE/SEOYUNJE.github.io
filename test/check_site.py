@@ -61,6 +61,8 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    repos = re.findall(r'<li><b><a href="https://github.com/[^"]+">([^<]+)</a></b>', about)
+    assert repos == ["Endoscope-Object-Detection", "Lung-Image-Analysis", "DeepGuard", "DeepClip"], f"repo rows: {repos}"
     table = re.search(r'<div class="pf-table"[^>]*>\s*<table>(.*?)</table>', about, re.S)
     assert table, "no awards table"
     assert re.findall(r"<th[^>]*>(.*?)</th>", table[1]) == ["Kaggle 대회", "주최", "내용", "결과"], "awards columns"
@@ -70,7 +72,7 @@ def check_build(site):
     assert "4학년" not in about and "21만" not in about, "stale About text"
     main = about[about.index('role="main"') : about.index("<footer")]
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
-    assert heads == ["About me", "연구와 프로젝트", "수상", "기술 스택"], f"about sections: {heads}"
+    assert heads == ["About me", "AI 프로젝트", "수상", "기술 스택"], f"about sections: {heads}"
     stack = main[main.index("기술 스택") :]
     assert all(k in stack for k in ("<b>언어</b>", "Python", "PyTorch", "FastAPI", "Docker", "MCP")), "tech stack"
     assert not any(k in stack for k in ("컴퓨터 비전", "데이터·평가")), "removed rows"

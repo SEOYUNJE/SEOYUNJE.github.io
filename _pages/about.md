@@ -34,12 +34,12 @@ permalink: /
 
 <p>관심 주제는 <b>Medical AI</b>, <b>컴퓨터 비전</b>, <b>설명 가능한 AI(XAI)</b>입니다. 병변 검출과 딥페이크 탐지를 하면서 "모델이 무엇을 보고 판단했는가"를 계속 물어 왔습니다.</p>
 
-<h2>연구와 프로젝트</h2>
-<ul class="sp-log">
-  <li><b>내시경</b><span>위·대장 병변 검출. RGB superposition 전처리로 mAP@50 0.683 → 0.956</span></li>
-  <li><b>흉부 X-ray</b><span>NIH·PadChest 약 6만 장, 10개 질환 계층 분류와 Grad-CAM 병변 위치 시각화</span></li>
-  <li><b>DeepGuard</b><span>Multi-Scale EfficientNet + GCViT 딥페이크 탐지 구조 설계와 추론 API·서빙 (졸업작품, 팀)</span></li>
-  <li><b>DeepClip</b><span>얼굴 4개 부위 × 흔적 5종, 점수 20개로 위조 위치와 유형 설명</span></li>
+<h2>AI 프로젝트</h2>
+<ul class="sp-log sp-repos">
+  <li><b><a href="https://github.com/SEOYUNJE/Endoscope-Object-Detection">Endoscope-Object-Detection</a></b><span lang="en">Gastroscopy &amp; Colonoscopy Object Detection 1Stage, 2Stage Model with Detectron2, Yolo, EfficientDet</span></li>
+  <li><b><a href="https://github.com/SEOYUNJE/Lung-Image-Analysis">Lung-Image-Analysis</a></b><span lang="en">Chest X-Ray Lung Diseases Classification with CAM Visualization</span></li>
+  <li><b><a href="https://github.com/HanMoonSub/DeepGuard">DeepGuard</a></b><span lang="en">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span></li>
+  <li><b><a href="https://github.com/SEOYUNJE/DeepClip">DeepClip</a></b><span lang="en">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span></li>
 </ul>
 <p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>에서 볼 수 있습니다.</p>
 
