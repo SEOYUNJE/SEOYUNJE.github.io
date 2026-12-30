@@ -62,7 +62,7 @@ def check_build(site):
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
     intro = about[about.index(">About me<") : about.index(">AI 프로젝트<")]
-    assert "관심 분야는" in intro and "목표입니다" in intro and "<ul" not in intro, "who-work-interest-goal intro"
+    assert all(k in intro for k in ("의료 AI 엔지니어", "의료 VLM", "Physical AI", "수술 로봇")) and "설명 가능" not in intro and "<ul" not in intro, "goal-driven intro"
     assert "서윤제입니다" not in intro, "first-person intro left"
     repos = re.findall(r'<li>\s*<b><a href="https://github.com/[^"]+"[^>]*>([^<]+)</a></b>', about)
     assert repos == ["Endoscope-Object-Detection", "Lung-Image-Analysis", "DeepGuard", "DeepClip"], f"repo rows: {repos}"
