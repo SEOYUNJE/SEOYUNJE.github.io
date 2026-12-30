@@ -7,7 +7,7 @@ nav: true
 nav_order: 1
 ---
 
-{% include_relative _hero.liquid title="Projects" %}
+{% include_relative _hero.liquid title="Projects" alt="/en/projects/" alt_lang="en" alt_label="English" %}
 
 <ul class="sp-projects">
 {% assign sorted_projects = site.projects | sort: "importance" %}

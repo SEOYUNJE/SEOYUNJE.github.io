@@ -136,6 +136,19 @@ def check_build(site):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 
 
+def check_english(site):
+    pairs = {"": "en/", "projects/": "en/projects/", "cv/": "en/cv/"}
+    for ko, en in pairs.items():
+        assert (site / en / "index.html").is_file(), f"no English page: /{en}"
+        k, e = (site / ko / "index.html").read_text(), (site / en / "index.html").read_text()
+        assert f'class="sp-lang" href="/{en}"' in k and f'class="sp-lang" href="/{ko}"' in e, f"no language switch: /{en}"
+        body = e[e.index('role="main"') : e.index("<footer")]
+        body = re.sub(r'<a class="sp-lang".*?</a>', "", body, flags=re.S)
+        assert not re.search("[가-힣]", body), f"Korean left on /{en}"
+        numbers = [re.findall(r"\d{1,3}(?:,\d{3})+", x[x.index('role="main"') : x.index("<footer")]) for x in (k, e)]
+        assert numbers[0] == numbers[1], f"numbers differ: /{en}"
+
+
 if __name__ == "__main__":
-    check_build(Path(sys.argv[1])) if len(sys.argv) > 1 else check_sources()
+    (check_build(Path(sys.argv[1])), check_english(Path(sys.argv[1]))) if len(sys.argv) > 1 else check_sources()
     print("ok")

@@ -97,7 +97,11 @@
     buttons.push(button);
   });
 
-  const label = () => buttons.forEach((b) => (b.textContent = paused ? "움직임 켜기" : "움직임 멈추기"));
+  const label = () =>
+    buttons.forEach(
+      (b) =>
+        (b.textContent = location.pathname.startsWith("/en/") ? (paused ? "Play motion" : "Pause motion") : paused ? "움직임 켜기" : "움직임 멈추기")
+    );
   label();
 
   if (reduced || !skies.length) return;

@@ -7,6 +7,7 @@ permalink: /
 <div class="sp-hero sp-about">
   <canvas class="sp-stars" aria-hidden="true"></canvas>
   <div class="sp-planet" aria-hidden="true"></div>
+  <a class="sp-lang" href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">English</a>
   <div class="sp-hero-inner">
     <div>
       <h1>서윤제</h1>
