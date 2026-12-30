@@ -80,13 +80,13 @@ def body():
               "Personal", "", [
                   "CLIP-based model scoring 20 artifacts (4 face regions × 5 types) to explain where and how a face is forged.",
               ]),
-        entry("Endoscope Lesion Detection", link(GH + "SEOYUNJE/Endoscope-Object-Detection", "GitHub"),
+        entry("Endoscope Lesion Detection", link(GH + "SEOYUNJE/GI-Lesion-Detection", "GitHub"),
               "Personal", "Nov. 2024 – Mar. 2025", [
                   "Compared 1-stage (YOLO11, RT-DETR) and 2-stage (Faster R-CNN, Cascade MViTv2) detectors for gastric and colon lesions.",
                   "WBF ensemble: mAP@50 +0.05, mAP@75 +0.075; confidence calibration: mAP@50 0.735 → 0.753.",
                   "RGB superposition preprocessing: mAP@50 0.683 → 0.956, mAP@75 0.334 → 0.897.",
               ]),
-        entry("Chest X-ray Disease Classification", link(GH + "SEOYUNJE/Lung-Image-Analysis", "GitHub"),
+        entry("Chest X-ray Disease Classification", link(GH + "SEOYUNJE/ChestXray-Atlas", "GitHub"),
               "Personal", "Jun. 2024 – Oct. 2024", [
                   "Built a curated CXR dataset of about 60k images (10 disease categories) from NIH and PadChest.",
                   "Designed hierarchical classification with a hybrid CNN-Transformer and Grad-CAM localization.",

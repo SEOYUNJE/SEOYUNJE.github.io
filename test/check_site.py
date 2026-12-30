@@ -7,10 +7,10 @@ from pathlib import Path
 
 SLUGS = ["gc-vit", "efficientnet", "clip"]
 REPOS = (
-    "seoyunje/Lung-Image-Analysis",
+    "SEOYUNJE/ChestXray-Atlas",
     "Hanmoonsub/DeepGuard",
     "seoyunje/Deepclip",
-    "seoyunje/Endoscope-object-detection",
+    "SEOYUNJE/GI-Lesion-Detection",
 )
 
 
@@ -70,7 +70,7 @@ def check_build(site):
     assert 'class="sp-intro"' in intro and len(" ".join(re.sub("<[^>]+>", "", intro).split())) < 460, "scannable intro"
     assert "서윤제입니다" not in intro, "first-person intro left"
     repos = re.findall(r'<li>\s*<b><a href="https://github.com/[^"]+"[^>]*>([^<]+)</a></b>', about)
-    assert repos == ["Endoscope-Object-Detection", "Lung-Image-Analysis", "DeepGuard", "DeepClip"], f"repo rows: {repos}"
+    assert repos == ["GI-Lesion-Detection", "ChestXray-Atlas", "DeepGuard", "DeepClip"], f"repo rows: {repos}"
     table = re.search(r'<div class="pf-table"[^>]*>\s*<table>(.*?)</table>', about, re.S)
     assert table, "no awards table"
     assert re.findall(r"<th[^>]*>(.*?)</th>", table[1]) == ["Kaggle 대회", "주최", "내용", "결과"], "awards columns"
@@ -98,6 +98,8 @@ def check_build(site):
     assert len(re.findall(r'<div class="sp-title">\s*<h2>.*?</h2>\s*<img[^>]*shields', projects, re.S)) == 4, "stars not beside title"
     for text in re.findall(r'<span lang="en">(.*?)</span>', pages["index.html"]):
         assert f'<p lang="en">{text}</p>' in projects, f"description differs from repo About: {text}"
+    tags = re.findall(r'<div class="sp-title">.*?<ul class="sp-tags"[^>]*>(.*?)</ul>\s*</div>', projects, re.S)
+    assert [t.count("<li>") for t in tags] == [3, 3, 3, 3], "3 tags beside each title"
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
     assert len(re.findall(r'<div class="pf-table">\s*<table', projects)) == 4, "unwrapped table"

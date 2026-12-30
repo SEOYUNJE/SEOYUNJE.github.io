@@ -42,8 +42,8 @@ permalink: /
 
 <h2>AI 프로젝트</h2>
 <ul class="sp-log sp-repos">
-  <li><b><a href="https://github.com/SEOYUNJE/Endoscope-Object-Detection">Endoscope-Object-Detection</a></b><span lang="en">Gastroscopy &amp; Colonoscopy Object Detection 1Stage, 2Stage Model with Detectron2, Yolo, EfficientDet</span></li>
-  <li><b><a href="https://github.com/SEOYUNJE/Lung-Image-Analysis">Lung-Image-Analysis</a></b><span lang="en">Chest X-Ray Lung Diseases Classification with CAM Visualization</span></li>
+  <li><b><a href="https://github.com/SEOYUNJE/GI-Lesion-Detection">GI-Lesion-Detection</a></b><span lang="en">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span></li>
+  <li><b><a href="https://github.com/SEOYUNJE/ChestXray-Atlas">ChestXray-Atlas</a></b><span lang="en">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span></li>
   <li><b><a href="https://github.com/HanMoonSub/DeepGuard">DeepGuard</a></b><span lang="en">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span></li>
   <li><b><a href="https://github.com/SEOYUNJE/DeepClip">DeepClip</a></b><span lang="en">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span></li>
 </ul>
