@@ -22,7 +22,6 @@ pagination:
   <div class="sp-planet" aria-hidden="true"></div>
   <div class="sp-hero-inner">
     <h1>Paper Study</h1>
-    <p>읽은 논문을 직관과 수식으로 다시 정리한 항해 기록</p>
   </div>
 </div>
 

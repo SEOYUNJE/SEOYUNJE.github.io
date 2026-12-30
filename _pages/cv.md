@@ -6,7 +6,7 @@ nav: true
 nav_order: 3
 ---
 
-{% include_relative _hero.liquid title="CV" %}
+{% include_relative _hero.liquid title="CV" alt="/en/cv/" alt_lang="en" alt_label="English" %}
 
 <p>
   <a class="pf-btn" href="{{ '/assets/pdf/cv.pdf' | relative_url }}" target="_blank" rel="noopener">Open in New Tab</a>

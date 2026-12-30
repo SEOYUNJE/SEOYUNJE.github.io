@@ -57,15 +57,34 @@ def check_build(site):
         assert "banner.svg" not in html and "pf-side" not in html, f"old layout: {name}"
     about = pages["index.html"]
     assert 'class="sp-porthole"' in about and "prof_pic.jpg" in about, "no porthole photo"
-    route = re.search(r'<ol class="sp-route">(.*?)</ol>', about, re.S)
+    route = re.search(r'<ol class="sp-route"[^>]*>(.*?)</ol>', about, re.S)
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    for name, title in (("projects/index.html", "Projects"), ("blog/index.html", "Paper Study")):
+        hero = pages[name].split('class="sp-hero-inner"')[1].split("</div>")[0]
+        assert title in hero and "<p" not in hero, f"subtitle left: {name}"
+    intro = about[about.index(">About me<") : about.index(">AI 프로젝트<")]
+    assert all(k in intro for k in ("의료 AI 엔지니어", "의료 VLM", "VLA", "Physical AI", "수술 로봇", "의료 취약", "제공하고 싶습니다")) and "환원" not in intro and "설명 가능" not in intro and "<ul" not in intro, "goal-driven intro"
+    assert "검사·수술 로봇" in intro and "흉부 X-ray" not in intro and "딥페이크" not in intro and "DeepGuard" not in intro, "medical-only intro"
+    assert 'class="sp-intro"' in intro and len(" ".join(re.sub("<[^>]+>", "", intro).split())) < 460, "scannable intro"
+    assert "서윤제입니다" not in intro, "first-person intro left"
+    repos = re.findall(r'<li>\s*<b><a href="https://github.com/[^"]+"[^>]*>([^<]+)</a></b>', about)
+    assert repos == ["Endoscope-Object-Detection", "Lung-Image-Analysis", "DeepGuard", "DeepClip"], f"repo rows: {repos}"
+    table = re.search(r'<div class="pf-table"[^>]*>\s*<table>(.*?)</table>', about, re.S)
+    assert table, "no awards table"
+    assert re.findall(r"<th[^>]*>(.*?)</th>", table[1]) == ["Kaggle 대회", "주최", "내용", "결과"], "awards columns"
+    assert table[1].count("<tr>") == 4 and "상위 2.06%" in table[1], "awards rows"
+    assert "AI / ML Engineer, Contributing on Medical Domain" in about and "SEO YUN JE ·" not in about, "hero copy"
     assert "2027년 2월 졸업 예정" in about and "2025.03 – 2027.02" in about, "graduation date"
     assert "4학년" not in about and "21만" not in about, "stale About text"
     main = about[about.index('role="main"') : about.index("<footer")]
     heads = [h.strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)]
-    assert heads == ["Journey", "About me", "Vision", "연구와 프로젝트", "수상", "기술"], f"about sections: {heads}"
+    assert heads == ["About me", "AI 프로젝트", "수상", "기술 스택"], f"about sections: {heads}"
+    stack = main[main.index("기술 스택") :]
+    assert all(k in stack for k in ("<b>언어</b>", "Python", "PyTorch", "FastAPI", "Docker", "MCP")), "tech stack"
+    assert not any(k in stack for k in ("컴퓨터 비전", "데이터·평가")), "removed rows"
+    assert "Kaggle Notebooks에서는" not in main, "notebook line"
     assert "Paper Study" not in main, "Paper Study still on About"
     nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
     assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"
@@ -76,6 +95,9 @@ def check_build(site):
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
+    assert len(re.findall(r'<div class="sp-title">\s*<h2>.*?</h2>\s*<img[^>]*shields', projects, re.S)) == 4, "stars not beside title"
+    for text in re.findall(r'<span lang="en">(.*?)</span>', pages["index.html"]):
+        assert f'<p lang="en">{text}</p>' in projects, f"description differs from repo About: {text}"
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
     assert len(re.findall(r'<div class="pf-table">\s*<table', projects)) == 4, "unwrapped table"
@@ -114,6 +136,19 @@ def check_build(site):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 
 
+def check_english(site):
+    pairs = {"": "en/", "projects/": "en/projects/", "cv/": "en/cv/"}
+    for ko, en in pairs.items():
+        assert (site / en / "index.html").is_file(), f"no English page: /{en}"
+        k, e = (site / ko / "index.html").read_text(), (site / en / "index.html").read_text()
+        assert f'class="sp-lang" href="/{en}"' in k and f'class="sp-lang" href="/{ko}"' in e, f"no language switch: /{en}"
+        body = e[e.index('role="main"') : e.index("<footer")]
+        body = re.sub(r'<a class="sp-lang".*?</a>', "", body, flags=re.S)
+        assert not re.search("[가-힣]", body), f"Korean left on /{en}"
+        numbers = [re.findall(r"\d{1,3}(?:,\d{3})+", x[x.index('role="main"') : x.index("<footer")]) for x in (k, e)]
+        assert numbers[0] == numbers[1], f"numbers differ: /{en}"
+
+
 if __name__ == "__main__":
-    check_build(Path(sys.argv[1])) if len(sys.argv) > 1 else check_sources()
+    (check_build(Path(sys.argv[1])), check_english(Path(sys.argv[1]))) if len(sys.argv) > 1 else check_sources()
     print("ok")
