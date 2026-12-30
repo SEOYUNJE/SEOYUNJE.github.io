@@ -51,9 +51,6 @@ def check_build(site):
     for repo in REPOS:
         assert f"github.com/{repo}".lower() in pages["projects/index.html"].lower(), f"no project: {repo}"
     assert "kaggle.com/seoyunje" in pages["projects/index.html"]
-    for name, html in pages.items():
-        assert "mailto:" not in html.split("<script")[0] and "seoyunje2001@gmail.com" not in html, f"raw email: {name}"
-    assert "al-email-protect" in pages["index.html"]
     assert (site / "assets/img/prof_pic.jpg").is_file()
     for name, html in {**pages, "cv/index.html": cv}.items():
         assert 'class="sp-hero' in html and "<canvas" in html, f"no space hero: {name}"
@@ -64,8 +61,9 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    assert 'href="mailto:seoyunje2001@gmail.com"' in about, "no mail link"
     links = re.search(r'<ul class="sp-links">(.*?)</ul>', about, re.S)[1]
-    for label in ("GitHub", "Kaggle", "Hugging Face"):
+    for label in ("GitHub", "Kaggle", "Hugging Face", "seoyunje2001@gmail.com"):
         assert re.search(rf'<svg[^>]*aria-hidden="true"[^>]*>(?:(?!</a>).)*</svg>\s*{label}</a>', links, re.S), f"no logo: {label}"
     assert "Paper Study" in pages["blog/index.html"]
     projects = pages["projects/index.html"]
