@@ -65,6 +65,11 @@ def check_build(site):
     assert projects.count("img.shields.io/github/stars/") == 4, "no star badges"
     assert "215,927" in projects and "huggingface.co/KoreaPeter" in projects, "no Hugging Face stats"
     assert projects.count("<table") == 4 and "pypi.org/project/deepclip" in projects and "pypi.org/project/deepguard" in projects and "## PyPI" not in projects and "## Kaggle" not in projects and "## Hugging" not in projects, "Kaggle markdown not rendered"
+    assert len(re.findall(r'<div class="pf-table">\s*<table', projects)) == 4, "unwrapped table"
+    assert "<h1" in cv, "no CV heading"
+    gcvit = (site / "blog/2025/gc-vit/index.html").read_text()
+    assert len(re.findall(r"<h1[ >]", gcvit)) == 1, "duplicate h1: gc-vit"
+    assert all(" alt=" in img for img in re.findall(r"<img\b[^>]*>", gcvit)), "img without alt: gc-vit"
     for d in ("publications", "news", "teaching", "books"):
         assert not (site / d / "index.html").exists(), f"leftover page: {d}"
 

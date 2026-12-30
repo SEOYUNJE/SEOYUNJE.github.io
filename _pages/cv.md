@@ -10,6 +10,8 @@ nav_order: 3
 <div class="pf">
 {% include_relative _sidebar.liquid %}
 <div class="pf-main">
+
+<h1>CV</h1>
 <p>
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/cv.pdf' | relative_url }}" target="_blank" rel="noopener">Open in New Tab</a>
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/cv.pdf' | relative_url }}" download>Download</a>
