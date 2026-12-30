@@ -31,15 +31,15 @@ permalink: /
 
 <h2>About me</h2>
 
-<p><b>의료 AI 엔지니어</b>를 목표로, 의료 영상을 읽는 딥러닝 모델을 만들고 있습니다.</p>
+<div class="sp-intro">
+  <p><b>의료 AI 엔지니어</b>를 목표로, 의료 영상을 읽는 딥러닝 모델을 만듭니다.</p>
 
-<p>흉부 X-ray 질환 분류와 위·대장 내시경 병변 검출 모델을 만들며 의료 영상 데이터를 직접 다뤘습니다. 딥페이크 탐지 라이브러리 DeepGuard를 PyPI와 Hugging Face에 배포하면서, 모델을 학습시키는 데서 멈추지 않고 다른 사람이 쓸 수 있는 형태로 내놓는 일까지 경험했습니다.</p>
+  <p>흉부 X-ray 질환 분류와 위·대장 내시경 병변 검출을 다뤘고, 딥페이크 탐지 라이브러리 <span translate="no">DeepGuard</span>를 <span translate="no">PyPI</span>와 <span translate="no">Hugging Face</span>에 배포까지 했습니다.</p>
 
-<p>지금 관심 분야는 <b>의료 영상 분석</b>과 <b>의료 VLM</b>(Vision-Language Model)입니다. 영상과 임상 언어를 함께 이해하는 모델로 의료진의 판독과 의사결정에 실질적인 도움을 주고 싶습니다.</p>
+  <p>지금 관심 분야는 <b>의료 영상 분석</b>과 <b>의료 VLM</b>(Vision-Language Model)입니다. 영상과 임상 언어를 함께 이해하는 모델로 의료진의 판독과 의사결정을 돕고 싶습니다.</p>
 
-<p>나아가 영상을 이해하는 데서 행동까지 이어지는 <b>VLA</b>(Vision-Language-Action) 모델로 <b>Physical AI</b>에 도전해, 수술 장면을 보고 이해하며 의료진 곁에서 돕는 <b>수술 로봇</b>을 만들고 싶습니다.</p>
-
-<p>최종 목표는 원격 자동 수술이 가능한 기술로 <b>의료 취약 지역</b>의 환자도 제때 수술받게 하는 것입니다. 그렇게 제가 쌓은 기술을 사회에 <b>환원</b>하겠습니다.</p>
+  <p>다음 목표는 <b>VLA</b>(Vision-Language-Action)와 <b>Physical AI</b> 기반의 <b>수술 로봇</b>입니다. 원격 자동 수술로 <b>의료 취약 지역</b>의 환자도 제때 수술받게 해, 쌓은 기술을 사회에 <b>환원</b>하겠습니다.</p>
+</div>
 
 <h2>AI 프로젝트</h2>
 <ul class="sp-log sp-repos">

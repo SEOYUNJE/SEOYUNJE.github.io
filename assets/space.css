@@ -118,6 +118,15 @@ h3,
   word-break: keep-all;
 }
 
+/* About me: break Korean on word boundaries */
+.sp-intro p {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.sp-intro b {
+  font-weight: 700;
+}
+
 /* About hero */
 .sp-about .sp-hero-inner {
   display: grid;
