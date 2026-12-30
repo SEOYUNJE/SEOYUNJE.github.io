@@ -4,7 +4,7 @@ title: projects
 permalink: /projects/
 description: 의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록
 nav: true
-nav_order: 2
+nav_order: 1
 ---
 
 {% include_relative _hero.liquid title="Projects" lead="의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록" %}

@@ -61,6 +61,8 @@ def check_build(site):
     assert route and route[1].count("<li") == 3, "flight path needs 3 waypoints"
     assert b"Exif" not in (site / "assets/img/prof_pic.jpg").read_bytes()[:4096], "photo keeps EXIF"
     assert not (site / "_hero.html").exists()
+    nav = re.findall(r'class="nav-link" href="([^"]+)"', about)
+    assert nav == ["/", "/projects/", "/blog/", "/cv/"], f"nav order: {nav}"
     assert 'href="mailto:seoyunje2001@gmail.com"' in about, "no mail link"
     links = re.search(r'<ul class="sp-links">(.*?)</ul>', about, re.S)[1]
     for label in ("GitHub", "Kaggle", "Hugging Face", "seoyunje2001@gmail.com"):
