@@ -73,7 +73,7 @@ description: Medical AI research portfolio of Yunje Seo
   </li>
   <li>
     <a href="https://github.com/SEOYUNJE/ChestXray-Atlas" lang="en">
-      <img src="{{ '/assets/img/projects/chestxray.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
+      <img src="{{ '/assets/img/projects/chestxray.jpg' | relative_url }}" alt="" width="1200" height="424" class="sp-fit sp-light" loading="lazy">
       <span class="sp-cat">Medical Imaging</span>
       <strong>ChestXray-Atlas</strong>
       <span class="sp-desc">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span>
@@ -93,7 +93,7 @@ description: Medical AI research portfolio of Yunje Seo
   </li>
   <li>
     <a href="https://github.com/SEOYUNJE/DeepClip" lang="en">
-      <img src="{{ '/assets/img/projects/deepclip.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
+      <img src="{{ '/assets/img/projects/deepclip.jpg' | relative_url }}" alt="" width="1200" height="467" class="sp-fit sp-light" loading="lazy">
       <span class="sp-cat">Vision-Language Models</span>
       <strong>DeepClip</strong>
       <span class="sp-desc">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span>

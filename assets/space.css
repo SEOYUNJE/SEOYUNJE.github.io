@@ -339,7 +339,7 @@ html[data-theme="dark"] .sp-hero {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin: 0 0 1rem;
+  margin: 1.5rem 0 1rem;
   padding: 0;
   list-style: none;
 }
@@ -370,6 +370,9 @@ html[data-theme="dark"] .sp-hero {
   object-fit: contain;
   object-position: center;
   background: #131317;
+}
+.sp-work img.sp-light {
+  background: #fff;
 }
 .sp-work img {
   width: calc(100% + 2.5rem);
