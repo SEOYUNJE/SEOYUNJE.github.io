@@ -84,9 +84,67 @@ permalink: /
   </table>
 </div>
 <h2>기술 스택</h2>
-<ul class="sp-log">
-  <li><b>언어</b><span>Python</span></li>
-  <li><b>딥러닝</b><span>PyTorch, PyTorch Lightning, TensorFlow, timm</span></li>
-  <li><b>서빙·배포</b><span>FastAPI, Docker, MCP, PyPI, Hugging Face Spaces</span></li>
-  <li><b>실험·협업</b><span>Weights &amp; Biases, Git, GitHub</span></li>
+<ul class="sp-donuts">
+  <li>
+    <svg viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15.9155" />
+      <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="80 100" transform="rotate(-90 18 18)" />
+      <text x="18" y="18">80%</text>
+    </svg>
+    <strong>Programming</strong><span>Advanced</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15.9155" />
+      <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="80 100" transform="rotate(-90 18 18)" />
+      <text x="18" y="18">80%</text>
+    </svg>
+    <strong>Deep Learning</strong><span>Advanced</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15.9155" />
+      <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="80 100" transform="rotate(-90 18 18)" />
+      <text x="18" y="18">80%</text>
+    </svg>
+    <strong>Medical Imaging &amp; XAI</strong><span>Advanced</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15.9155" />
+      <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="80 100" transform="rotate(-90 18 18)" />
+      <text x="18" y="18">80%</text>
+    </svg>
+    <strong>ML Serving &amp; Deployment</strong><span>Advanced</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15.9155" />
+      <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="80 100" transform="rotate(-90 18 18)" />
+      <text x="18" y="18">80%</text>
+    </svg>
+    <strong>Experimentation &amp; Tooling</strong><span>Advanced</span>
+  </li>
+</ul>
+<ul class="sp-log sp-skills">
+  <li>
+    <b>Programming</b>
+    <ul class="sp-tags"><li>Python</li></ul>
+  </li>
+  <li>
+    <b>Deep Learning</b>
+    <ul class="sp-tags"><li>PyTorch</li><li>PyTorch Lightning</li><li>TensorFlow</li><li>timm</li><li>CLIP &amp; Vision-Language Models</li></ul>
+  </li>
+  <li>
+    <b>Medical Imaging &amp; XAI</b>
+    <ul class="sp-tags"><li>Grad-CAM &amp; XAI</li><li>Object Detection (YOLO, Detectron2, EfficientDet)</li></ul>
+  </li>
+  <li>
+    <b>ML Serving &amp; Deployment</b>
+    <ul class="sp-tags"><li>FastAPI</li><li>Docker</li><li>MCP Servers</li><li>PyPI Packaging</li><li>Hugging Face Spaces</li></ul>
+  </li>
+  <li>
+    <b>Experimentation &amp; Tooling</b>
+    <ul class="sp-tags"><li>Weights &amp; Biases</li><li>Git &amp; GitHub</li></ul>
+  </li>
 </ul>
