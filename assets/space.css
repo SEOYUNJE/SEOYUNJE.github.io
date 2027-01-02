@@ -348,10 +348,10 @@ html[data-theme="dark"] .sp-hero {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 15rem 1.25rem 1.25rem;
+  padding: 0 1.25rem 1.25rem;
   overflow: hidden;
   border-radius: 1.25rem;
-  border: 1px solid var(--global-divider-color);
+  border: 1px solid #2a3a6e;
   background: #0b1020;
   color: #fff;
   /* theme underlines body links */
@@ -366,29 +366,19 @@ html[data-theme="dark"] .sp-hero {
   outline: 2px solid var(--global-theme-color);
   outline-offset: 3px;
 }
+.sp-work img.sp-fit {
+  object-fit: contain;
+  object-position: center;
+  background: #131317;
+}
 .sp-work img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 16rem;
+  width: calc(100% + 2.5rem);
+  max-width: none;
+  height: 14rem;
+  margin: 0 -1.25rem 1rem;
+  border-bottom: 1px solid var(--global-divider-color);
   object-fit: cover;
   object-position: top;
-  transition: scale 0.5s;
-}
-.sp-work a:hover img {
-  scale: 1.03;
-}
-/* fades the README capture into the text panel */
-.sp-work a::before {
-  content: "";
-  position: absolute;
-  top: 11rem;
-  left: 0;
-  right: 0;
-  height: 5rem;
-  z-index: 1;
-  background: linear-gradient(to top, #0b1020 5%, transparent);
 }
 .sp-work :is(span, strong) {
   position: relative;
@@ -400,7 +390,6 @@ html[data-theme="dark"] .sp-hero {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.8;
 }
 .sp-work strong {
   font-family: var(--sp-display);
@@ -419,9 +408,26 @@ html[data-theme="dark"] .sp-hero {
 }
 .sp-work .sp-chips span {
   padding: 0 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid #5aaeff;
   border-radius: 999px;
   font-size: 0.72rem;
+}
+.sp-work .sp-cat {
+  color: #5aaeff;
+}
+.sp-work .sp-desc {
+  margin-top: 0.25rem;
+}
+.sp-work .sp-chips {
+  margin-bottom: 1rem;
+}
+.sp-work .sp-more {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #5aaeff;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 @media (max-width: 700px) {
   .sp-work {
@@ -429,8 +435,7 @@ html[data-theme="dark"] .sp-hero {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sp-work a,
-  .sp-work img {
+  .sp-work a {
     transition: none;
   }
 }

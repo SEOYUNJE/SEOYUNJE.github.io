@@ -67,7 +67,8 @@ description: Medical AI research portfolio of Yunje Seo
       <span class="sp-cat">Medical Imaging</span>
       <strong>GI-Lesion-Detection</strong>
       <span class="sp-desc">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span>
-      <span class="sp-chips"><span>Endoscopy</span><span>Object Detection</span><span>YOLO11</span><span>Detectron2</span><span>Ensemble (WBF)</span></span>
+      <span class="sp-chips"><span>endoscopy</span><span>object-detection</span><span>medical-imaging</span><span>ensemble-learning</span><span>weighted-boxes-fusion</span></span>
+      <span class="sp-more">View on GitHub →</span>
     </a>
   </li>
   <li>
@@ -76,16 +77,18 @@ description: Medical AI research portfolio of Yunje Seo
       <span class="sp-cat">Medical Imaging</span>
       <strong>ChestXray-Atlas</strong>
       <span class="sp-desc">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span>
-      <span class="sp-chips"><span>Chest X-ray</span><span>Multi-label</span><span>CNN-Transformer</span><span>Hierarchical</span><span>Grad-CAM</span></span>
+      <span class="sp-chips"><span>chest-xray</span><span>multi-label-classification</span><span>hierarchical-classification</span><span>grad-cam</span><span>lung-segmentation</span></span>
+      <span class="sp-more">View on GitHub →</span>
     </a>
   </li>
   <li>
     <a href="https://github.com/HanMoonSub/DeepGuard" lang="en">
-      <img src="{{ '/assets/img/projects/deepguard.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
+      <img src="{{ '/assets/img/projects/deepguard.gif' | relative_url }}" alt="" width="1020" height="352" class="sp-fit" loading="lazy">
       <span class="sp-cat">Deepfake Detection</span>
       <strong>DeepGuard</strong>
       <span class="sp-desc">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span>
-      <span class="sp-chips"><span>Deepfake Detection</span><span>GCViT</span><span>Multi-Scale</span><span>FastAPI</span><span>Docker</span></span>
+      <span class="sp-chips"><span>deepfake-detection</span><span>gcvit</span><span>vision-transformer</span><span>explainable-ai</span><span>grad-cam</span></span>
+      <span class="sp-more">View on GitHub →</span>
     </a>
   </li>
   <li>
@@ -94,7 +97,8 @@ description: Medical AI research portfolio of Yunje Seo
       <span class="sp-cat">Vision-Language Models</span>
       <strong>DeepClip</strong>
       <span class="sp-desc">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span>
-      <span class="sp-chips"><span>CLIP</span><span>Vision-Language</span><span>Face Forgery</span><span>LoRA</span><span>MCP</span></span>
+      <span class="sp-chips"><span>clip</span><span>vision-language-model</span><span>deepfake-detection</span><span>face-forgery-detection</span><span>contrastive-learning</span></span>
+      <span class="sp-more">View on GitHub →</span>
     </a>
   </li>
 </ul>
