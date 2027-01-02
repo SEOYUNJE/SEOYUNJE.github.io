@@ -25,10 +25,27 @@ permalink: /
   </div>
 </div>
 
-<ol class="sp-route" aria-label="학력과 경력">
-  <li><time datetime="2020">2020 – 2023.12</time><strong>신소재공학과</strong>충북대학교</li>
-  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>소프트웨어학부 인공지능전공</strong>충북대학교</li>
-  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>BILab 연구 인턴</strong>서울대학교</li>
+<h2>경력</h2>
+<ol class="sp-timeline sp-exp">
+  <li>
+    <p class="sp-date"><time datetime="2026-07">2026.07 – 2026.12</time> · 인턴</p>
+    <h3>BILab 연구 인턴</h3>
+    <p>서울대학교 · 서울</p>
+  </li>
+</ol>
+
+<h2>학력</h2>
+<ol class="sp-timeline sp-edu">
+  <li>
+    <p class="sp-date"><time datetime="2025-03">2025.03 – 2027.02</time></p>
+    <h3>소프트웨어학부 인공지능전공</h3>
+    <p>충북대학교 · 졸업 예정</p>
+  </li>
+  <li>
+    <p class="sp-date"><time datetime="2020">2020 – 2023.12</time></p>
+    <h3>신소재공학과</h3>
+    <p>충북대학교</p>
+  </li>
 </ol>
 
 <h2>About me</h2>
