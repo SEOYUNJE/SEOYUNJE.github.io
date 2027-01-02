@@ -120,6 +120,33 @@ description: Medical AI research portfolio of Yunje Seo
     </tbody>
   </table>
 </div>
+<h2>Certifications</h2>
+<div class="pf-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Certification</th>
+        <th scope="col">Issuer</th>
+        <th scope="col">Medals</th>
+        <th scope="col">Best Rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.kaggle.com/seoyunje">Kaggle Notebooks Expert</a></td>
+        <td>Kaggle</td>
+        <td>1 Gold · 30 Bronze</td>
+        <td>495 / 60,606 (top 0.8%)</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.kaggle.com/seoyunje">Kaggle Competitions Expert</a></td>
+        <td>Kaggle</td>
+        <td>1 Silver · 2 Bronze</td>
+        <td>3,314 / 217,535 (top 1.5%)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <h2>Tech Stack</h2>
 <ul class="sp-donuts">
   <li>

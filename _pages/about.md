@@ -119,6 +119,33 @@ permalink: /
     </tbody>
   </table>
 </div>
+<h2>자격</h2>
+<div class="pf-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">자격</th>
+        <th scope="col">발급</th>
+        <th scope="col">메달</th>
+        <th scope="col">최고 순위</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.kaggle.com/seoyunje">Kaggle Notebooks Expert</a></td>
+        <td>Kaggle</td>
+        <td>1 Gold · 30 Bronze</td>
+        <td>495 / 60,606 (상위 0.8%)</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.kaggle.com/seoyunje">Kaggle Competitions Expert</a></td>
+        <td>Kaggle</td>
+        <td>1 Silver · 2 Bronze</td>
+        <td>3,314 / 217,535 (상위 1.5%)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <h2>기술 스택</h2>
 <ul class="sp-donuts">
   <li>
