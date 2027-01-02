@@ -2,16 +2,16 @@
 layout: default
 title: about
 permalink: /
+description: Medical AI research portfolio of Yunje Seo
 ---
 
 <div class="sp-hero sp-about">
   <canvas class="sp-stars" aria-hidden="true"></canvas>
-  <a class="sp-lang" href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">English</a>
   <div class="sp-hero-inner">
     <div>
-      <h1>서윤제</h1>
+      <h1>Yunje Seo</h1>
       <p class="sp-lead">AI / ML Engineer, Contributing on Medical Domain</p>
-      <p>충북대학교 소프트웨어학부 인공지능전공, 2027년 2월 졸업 예정</p>
+      <p>AI Major, School of Software, Chungbuk National University. Expected graduation: Feb. 2027</p>
       <ul class="sp-links">
         <li><a href="https://github.com/SEOYUNJE" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
         <li><a href="https://www.kaggle.com/seoyunje" aria-label="Kaggle" title="Kaggle"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M304.2 501.5L158.4 320.3 298.2 185c2.6-2.7 1.7-10.5-5.3-10.5l-69.2 0c-3.5 0-7 1.8-10.5 5.3l-132.3 133.7 0-306c0-5-2.5-7.5-7.5-7.5L21.5 0C16.5 0 14 2.5 14 7.5l0 497c0 5 2.5 7.5 7.5 7.5l51.9 0c5 0 7.5-2.5 7.5-7.5l0-109 30.8-29.3 110.5 140.6c3 3.5 6.5 5.3 10.5 5.3l66.9 0c3.5 0 5.5-1 6-3l-1.4-7.6z"/></svg></a></li>
@@ -20,32 +20,32 @@ permalink: /
       </ul>
     </div>
     <div class="sp-system">
-      <img class="sp-porthole" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="서윤제 프로필 사진" width="430" height="512">
+      <img class="sp-porthole" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Yunje Seo" width="430" height="512">
     </div>
   </div>
 </div>
 
-<ol class="sp-route" aria-label="학력과 경력">
-  <li><time datetime="2020">2020 – 2023.12</time><strong>신소재공학과</strong>충북대학교</li>
-  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>소프트웨어학부 인공지능전공</strong>충북대학교</li>
-  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>BILab 연구 인턴</strong>서울대학교</li>
+<ol class="sp-route" aria-label="Education and experience">
+  <li><time datetime="2020">2020 – 2023.12</time><strong>Materials Science and Engineering</strong>Chungbuk National University</li>
+  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>Software, AI Major</strong>Chungbuk National University</li>
+  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>Research Intern, BILab</strong>Seoul National University</li>
 </ol>
 
 <h2>About me</h2>
 
 <div class="sp-intro">
-  <p><b>의료 AI 엔지니어</b>를 목표로 의료 영상 딥러닝을 공부하고 있습니다.</p>
+  <p>I am studying deep learning for medical imaging, with the goal of becoming a <b>Medical AI Engineer</b>.</p>
 
-  <p>지금 관심 분야는 <b>의료 영상 분석</b>과 <b>의료 VLM</b>(Vision-Language Model)입니다. 영상과 임상 언어를 함께 이해하는 모델로 의료진의 판독과 의사결정을 돕고 싶습니다.</p>
+  <p>My current interests are <b>medical image analysis</b> and <b>medical VLMs</b> (Vision-Language Models). I want to support clinicians in reading images and making decisions, using models that understand images and clinical language together.</p>
 
-  <p>다음 목표는 <b>VLA</b>(Vision-Language-Action) 기반의 <b>Physical AI</b>로 <b>검사·수술 로봇</b>을 자동화하는 것입니다. 이를 통해 <b>의료 취약 지역</b>의 시설에도 의료 서비스를 제공하고 싶습니다.</p>
+  <p>My next goal is to automate <b>examination and surgical robots</b> with <b>Physical AI</b> built on <b>VLA</b> (Vision-Language-Action) models, and to bring medical services to facilities in <b>underserved areas</b>.</p>
 </div>
 
-<h2>AI 프로젝트</h2>
+<h2>AI Projects</h2>
 <ul class="sp-work">
   <li>
     <a href="https://github.com/SEOYUNJE/GI-Lesion-Detection" lang="en">
-      <img src="{{ '/assets/img/projects/gi-lesion.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
+      <img src="https://github.com/user-attachments/assets/12cd11bb-23d5-4867-b937-4ed13e62dd4d" alt="" class="sp-fit" width="720" loading="lazy">
       <span class="sp-cat">Medical Imaging</span>
       <strong>GI-Lesion-Detection</strong>
       <span class="sp-desc">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span>
@@ -84,50 +84,50 @@ permalink: /
     </a>
   </li>
 </ul>
-<p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>에서 볼 수 있습니다.</p>
+<p>See <a href="{{ '/projects/' | relative_url }}">Projects</a> for details.</p>
 
-<h2>수상</h2>
+<h2>Awards</h2>
 <div class="pf-table">
   <table>
     <thead>
       <tr>
-        <th scope="col">Kaggle 대회</th>
-        <th scope="col">주최</th>
-        <th scope="col">내용</th>
-        <th scope="col">결과</th>
+        <th scope="col">Kaggle Competition</th>
+        <th scope="col">Host</th>
+        <th scope="col">Task</th>
+        <th scope="col">Result</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>HMS – Harmful Brain Activity Classification</td>
         <td>Harvard Medical School</td>
-        <td>중환자실 환자의 EEG와 스펙트로그램으로 6가지 유해 뇌 활동 분류</td>
-        <td><b>Silver</b> · 57 / 2,767 (상위 2.06%)</td>
+        <td>Classifying 6 types of harmful brain activity from EEG and spectrograms of ICU patients</td>
+        <td><b>Silver</b> · 57 / 2,767 (top 2.06%)</td>
       </tr>
       <tr>
         <td>Detect Behavior with Sensor Data</td>
         <td>Child Mind Institute</td>
-        <td>손목 착용 센서 시계열로 신체 중심 반복 행동(BFRB) 탐지</td>
-        <td><b>Bronze</b> · 206 / 2,657 (상위 7.75%)</td>
+        <td>Detecting body-focused repetitive behaviors (BFRB) from wrist-worn sensor time series</td>
+        <td><b>Bronze</b> · 206 / 2,657 (top 7.75%)</td>
       </tr>
       <tr>
         <td>Enefit – Predict Energy Behavior of Prosumers</td>
         <td>Eesti Energia (Enefit)</td>
-        <td>기상 예보와 전력 단가로 태양광 프로슈머의 발전·소비량 예측</td>
-        <td><b>Bronze</b> · 253 / 2,731 (상위 9.26%)</td>
+        <td>Forecasting solar prosumer production and consumption from weather forecasts and energy prices</td>
+        <td><b>Bronze</b> · 253 / 2,731 (top 9.26%)</td>
       </tr>
     </tbody>
   </table>
 </div>
-<h2>자격</h2>
+<h2>Certifications</h2>
 <div class="pf-table">
   <table>
     <thead>
       <tr>
-        <th scope="col">자격</th>
-        <th scope="col">발급</th>
-        <th scope="col">메달</th>
-        <th scope="col">최고 순위</th>
+        <th scope="col">Certification</th>
+        <th scope="col">Issuer</th>
+        <th scope="col">Medals</th>
+        <th scope="col">Best Rank</th>
       </tr>
     </thead>
     <tbody>
@@ -135,18 +135,18 @@ permalink: /
         <td><a href="https://www.kaggle.com/seoyunje">Kaggle Notebooks Expert</a></td>
         <td>Kaggle</td>
         <td>1 Gold · 30 Bronze</td>
-        <td>495 / 60,606 (상위 0.8%)</td>
+        <td>495 / 60,606 (top 0.8%)</td>
       </tr>
       <tr>
         <td><a href="https://www.kaggle.com/seoyunje">Kaggle Competitions Expert</a></td>
         <td>Kaggle</td>
         <td>1 Silver · 2 Bronze</td>
-        <td>3,314 / 217,535 (상위 1.5%)</td>
+        <td>3,314 / 217,535 (top 1.5%)</td>
       </tr>
     </tbody>
   </table>
 </div>
-<h2>기술 스택</h2>
+<h2>Tech Stack</h2>
 <ul class="sp-donuts">
   <li>
     <svg viewBox="0 0 36 36">
@@ -154,7 +154,7 @@ permalink: /
       <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="90 100" transform="rotate(-90 18 18)" />
       <text x="18" y="18">90%</text>
     </svg>
-    <strong>언어</strong>
+    <strong>Language</strong>
     <span>Advanced</span>
   </li>
   <li>
@@ -163,7 +163,7 @@ permalink: /
       <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="85 100" transform="rotate(-90 18 18)" />
       <text x="18" y="18">85%</text>
     </svg>
-    <strong>딥러닝</strong>
+    <strong>Deep Learning</strong>
     <span>Advanced</span>
   </li>
   <li>
@@ -172,7 +172,7 @@ permalink: /
       <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="75 100" transform="rotate(-90 18 18)" />
       <text x="18" y="18">75%</text>
     </svg>
-    <strong>서빙·배포</strong>
+    <strong>Serving</strong>
     <span>Advanced</span>
   </li>
   <li>
@@ -181,13 +181,13 @@ permalink: /
       <circle class="sp-arc" cx="18" cy="18" r="15.9155" stroke-dasharray="70 100" transform="rotate(-90 18 18)" />
       <text x="18" y="18">70%</text>
     </svg>
-    <strong>실험·협업</strong>
+    <strong>Tooling</strong>
     <span>Advanced</span>
   </li>
 </ul>
 <ul class="sp-log">
-  <li><b>언어</b><span>Python</span></li>
-  <li><b>딥러닝</b><span>PyTorch, PyTorch Lightning, TensorFlow, timm</span></li>
-  <li><b>서빙·배포</b><span>FastAPI, Docker, MCP, PyPI, Hugging Face Spaces</span></li>
-  <li><b>실험·협업</b><span>Weights &amp; Biases, Git, GitHub</span></li>
+  <li><b>Language</b><span>Python</span></li>
+  <li><b>Deep Learning</b><span>PyTorch, PyTorch Lightning, TensorFlow, timm</span></li>
+  <li><b>Serving</b><span>FastAPI, Docker, MCP, PyPI, Hugging Face Spaces</span></li>
+  <li><b>Tooling</b><span>Weights &amp; Biases, Git, GitHub</span></li>
 </ul>

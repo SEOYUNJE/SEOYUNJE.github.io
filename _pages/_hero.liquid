@@ -1,10 +1,5 @@
 <div class="sp-hero">
   <canvas class="sp-stars" aria-hidden="true"></canvas>
-  {% if include.alt %}
-    <a class="sp-lang" href="{{ include.alt | relative_url }}" hreflang="{{ include.alt_lang }}" lang="{{ include.alt_lang }}">
-      {{- include.alt_label -}}
-    </a>
-  {% endif %}
   <div class="sp-hero-inner">
     <h1>{{ include.title }}</h1>
     {% if include.lead %}

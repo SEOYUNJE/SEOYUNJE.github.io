@@ -2,12 +2,12 @@
 layout: default
 title: projects
 permalink: /projects/
-description: 의료 영상과 딥페이크 탐지를 중심으로 한 프로젝트와 Kaggle 기록
+description: Projects and Kaggle record of Yunje Seo
 nav: true
 nav_order: 1
 ---
 
-{% include_relative _hero.liquid title="Projects" alt="/en/projects/" alt_lang="en" alt_label="English" %}
+{% include_relative _hero.liquid title="Projects" %}
 
 <ul class="sp-projects">
 {% assign sorted_projects = site.projects | sort: "importance" %}
@@ -33,10 +33,10 @@ nav_order: 1
 
 <div class="pf-table" markdown="1">
 
-| 패키지                                                       | 설치                    | 내용                                                                  |
-| ------------------------------------------------------------ | ----------------------- | --------------------------------------------------------------------- |
-| [deepclip](https://pypi.org/project/deepclip/) v1.5.0        | `pip install deepclip`  | 이미지·영상 위조 판별 + 부위별 흔적 점수 20개, AI 에이전트용 MCP 서버 |
-| [deepguard](https://pypi.org/project/deepguard/) v2.0.1 (팀) | `pip install deepguard` | MS-Eff-GCViT 딥페이크 탐지 (B0 속도형, B5 정확도형)                   |
+| Package                                                        | Install                 | About                                                                                    |
+| -------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------- |
+| [deepclip](https://pypi.org/project/deepclip/) v1.5.0          | `pip install deepclip`  | Image/video forgery detection, 20 region-level artifact scores, MCP server for AI agents |
+| [deepguard](https://pypi.org/project/deepguard/) v2.0.1 (team) | `pip install deepguard` | MS-Eff-GCViT deepfake detectors (B0 fast, B5 accurate)                                   |
 
 </div>
 
@@ -44,11 +44,11 @@ nav_order: 1
 
 [huggingface.co/KoreaPeter](https://huggingface.co/KoreaPeter)
 
-모델 8개 최근 30일 다운로드 **215,927** · 데이터셋 2개 6,380 (2026-12-29 기준)
+**215,927** downloads across 8 models in the last 30 days · 6,380 across 2 datasets (as of 2026-12-29)
 
 <div class="pf-table" markdown="1">
 
-| 모델                                                                                                             | 구조                     | 학습 데이터     | 다운로드 (30일) |
+| Model                                                                                                            | Architecture             | Training data   | Downloads (30d) |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------- | --------------- |
 | [ms-eff-gcvit-deepfake-b0-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-kodf)                 | MS-Eff-GCViT B0          | KoDF            | 31,137          |
 | [ms-eff-gcvit-deepfake-b5-kodf](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-kodf)                 | MS-Eff-GCViT B5          | KoDF            | 29,411          |
@@ -61,9 +61,9 @@ nav_order: 1
 
 </div>
 
-데이터셋: [FF++ 위조 흔적 어노테이션](https://huggingface.co/datasets/KoreaPeter/faceforensics-c23-forgery-annotation) (30일 다운로드 5,429) 외 1개
+Datasets: [FF++ forgery artifact annotations](https://huggingface.co/datasets/KoreaPeter/faceforensics-c23-forgery-annotation) (5,429 downloads in 30 days) and 1 more
 
-데모: [이미지 탐지](https://huggingface.co/spaces/KoreaPeter/DeepFake-Image-Detection) · [영상 탐지](https://huggingface.co/spaces/KoreaPeter/DeepFake-Video-Detection) · [XAI 시각화](https://huggingface.co/spaces/KoreaPeter/DeepFake-Detection-XAI) · [DeepClip](https://huggingface.co/spaces/KoreaPeter/DeepClip)
+Demos: [Image detection](https://huggingface.co/spaces/KoreaPeter/DeepFake-Image-Detection) · [Video detection](https://huggingface.co/spaces/KoreaPeter/DeepFake-Video-Detection) · [XAI visualization](https://huggingface.co/spaces/KoreaPeter/DeepFake-Detection-XAI) · [DeepClip](https://huggingface.co/spaces/KoreaPeter/DeepClip)
 {% endcapture %}
 {{ hf | markdownify }}
 
@@ -75,29 +75,29 @@ nav_order: 1
 
 ### Competitions Expert
 
-Silver 1 · Bronze 2 · 최고 순위 3,314 / 217,535 (상위 1.5%)
+Silver 1 · Bronze 2 · Highest rank 3,314 / 217,535 (top 1.5%)
 
 <div class="pf-table" markdown="1">
 
-| 대회                                          | 주최                   | 내용                                                           | 결과                                  |
-| --------------------------------------------- | ---------------------- | -------------------------------------------------------------- | ------------------------------------- |
-| HMS – Harmful Brain Activity Classification   | Harvard Medical School | 중환자실 환자의 EEG와 스펙트로그램으로 6가지 유해 뇌 활동 분류 | **Silver** · 57 / 2,767 (상위 2.06%)  |
-| Detect Behavior with Sensor Data              | Child Mind Institute   | 손목 착용 센서 시계열로 신체 중심 반복 행동(BFRB) 탐지         | **Bronze** · 206 / 2,657 (상위 7.75%) |
-| Enefit – Predict Energy Behavior of Prosumers | Eesti Energia (Enefit) | 기상 예보와 전력 단가로 태양광 프로슈머의 발전·소비량 예측     | **Bronze** · 253 / 2,731 (상위 9.26%) |
+| Competition                                   | Host                   | About                                                          | Result                               |
+| --------------------------------------------- | ---------------------- | -------------------------------------------------------------- | ------------------------------------ |
+| HMS – Harmful Brain Activity Classification   | Harvard Medical School | 6 harmful brain activity classes from ICU EEG and spectrograms | **Silver** · 57 / 2,767 (top 2.06%)  |
+| Detect Behavior with Sensor Data              | Child Mind Institute   | BFRB detection from wrist-worn sensor time series              | **Bronze** · 206 / 2,657 (top 7.75%) |
+| Enefit – Predict Energy Behavior of Prosumers | Eesti Energia (Enefit) | Solar prosumer production and consumption forecasting          | **Bronze** · 253 / 2,731 (top 9.26%) |
 
 </div>
 
 ### Notebooks Expert
 
-Gold 1 · Bronze 30 · 최고 순위 495 / 60,606 (상위 0.8%)
+Gold 1 · Bronze 30 · Highest rank 495 / 60,606 (top 0.8%)
 
 <div class="pf-table" markdown="1">
 
-| 노트북                                        | 내용                                                       | 결과                    |
-| --------------------------------------------- | ---------------------------------------------------------- | ----------------------- |
-| GAN with tabular data                         | 정형 데이터 합성과 불균형 데이터 증강을 위한 GAN 구현·분석 | **Gold** · 143 upvotes  |
-| AES-2 \| LGBM Starter                         | 텍스트 특징 추출과 LightGBM baseline                       | **Bronze** · 44 upvotes |
-| CMI2025 \| Sensor Data Analysis with Spectrum | 다축 센서 신호의 주파수 스펙트럼 분석과 특징 추출          | **Bronze** · 38 upvotes |
+| Notebook                                      | About                                                                  | Result                  |
+| --------------------------------------------- | ---------------------------------------------------------------------- | ----------------------- |
+| GAN with tabular data                         | GANs for tabular synthesis and imbalanced-data augmentation            | **Gold** · 143 upvotes  |
+| AES-2 \| LGBM Starter                         | Text feature extraction and a LightGBM baseline                        | **Bronze** · 44 upvotes |
+| CMI2025 \| Sensor Data Analysis with Spectrum | Spectrum analysis and feature extraction for multi-axis sensor signals | **Bronze** · 38 upvotes |
 
 </div>
 

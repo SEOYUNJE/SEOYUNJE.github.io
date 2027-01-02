@@ -7,16 +7,16 @@ first_name: SEO
 middle_name:
 last_name: YUN JE
 contact_note: >
-  프로젝트나 연구 이야기는 언제든 환영합니다.
+  Always happy to talk about projects and research.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  서윤제의 Medical AI 연구 포트폴리오
+  Medical AI research portfolio of Yunje Seo
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   <link rel="stylesheet" href="/assets/space.css"><script src="/assets/space.js" defer></script>
   <link rel="stylesheet" href="/assets/a11y.css"><script src="/assets/a11y.js" defer></script>
 keywords: medical-ai, deep-learning, computer-vision, portfolio
-lang: ko # the language of your site (for example: en, fr, cn, ru, etc.)
+lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🪐 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
@@ -138,7 +138,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Paper Study
-blog_description: 읽고 정리한 논문
+blog_description: Paper study notes
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 

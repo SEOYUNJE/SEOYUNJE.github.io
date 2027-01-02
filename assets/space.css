@@ -616,21 +616,3 @@ html.sp-paused .sp-route li:last-child::before {
 }
 
 /* Language switch */
-.sp-lang {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  z-index: 2;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  font-size: 0.85rem;
-}
-.sp-hero .sp-lang,
-.sp-hero .sp-lang:hover {
-  color: #fff;
-}
-.sp-hero .sp-lang:hover {
-  background: rgba(255, 255, 255, 0.15);
-  text-decoration: none;
-}
