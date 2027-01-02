@@ -29,14 +29,14 @@ nav_order: 1
 
 {% capture hf %}
 
-## PyPI
+## PyPI Packages
 
 <div class="pf-table" markdown="1">
 
-| Package                                                        | Install                 | About                                                                                    |
-| -------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------- |
-| [deepclip](https://pypi.org/project/deepclip/) v1.5.0          | `pip install deepclip`  | Image/video forgery detection, 20 region-level artifact scores, MCP server for AI agents |
-| [deepguard](https://pypi.org/project/deepguard/) v2.0.1 (team) | `pip install deepguard` | MS-Eff-GCViT deepfake detectors (B0 fast, B5 accurate)                                   |
+| Package                                                    | Install                 | About                                                                                                                         |
+| ---------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 📦 [deepclip](https://pypi.org/project/deepclip/) v1.5.0   | `pip install deepclip`  | Shows where and how a face was forged: fake probability and 20 region-level artifact scores, with an MCP server for AI agents |
+| 📦 [deepguard](https://pypi.org/project/deepguard/) v2.0.1 | `pip install deepguard` | Deepfake detection for images and videos with multi-scale GCViT: B0 for speed, B5 for accuracy                                |
 
 </div>
 
@@ -44,7 +44,7 @@ nav_order: 1
 
 [huggingface.co/KoreaPeter](https://huggingface.co/KoreaPeter)
 
-**215,927** downloads across 8 models in the last 30 days · 6,380 across 2 datasets (as of 2026-12-29)
+**215,927** downloads across 8 models in the last 30 days (as of 2026-12-29)
 
 <div class="pf-table" markdown="1">
 
@@ -60,12 +60,43 @@ nav_order: 1
 | [ms-eff-gcvit-deepfake-b5-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-ff-plus-plus) | MS-Eff-GCViT B5          | FaceForensics++ | 22,351          |
 
 </div>
-
-Datasets: [FF++ forgery artifact annotations](https://huggingface.co/datasets/KoreaPeter/faceforensics-c23-forgery-annotation) (5,429 downloads in 30 days) and 1 more
-
-Demos: [Image detection](https://huggingface.co/spaces/KoreaPeter/DeepFake-Image-Detection) · [Video detection](https://huggingface.co/spaces/KoreaPeter/DeepFake-Video-Detection) · [XAI visualization](https://huggingface.co/spaces/KoreaPeter/DeepFake-Detection-XAI) · [DeepClip](https://huggingface.co/spaces/KoreaPeter/DeepClip)
 {% endcapture %}
 {{ hf | markdownify }}
+
+<h3>Live Demos</h3>
+<ul class="sp-work sp-demos">
+  <li>
+    <a href="https://huggingface.co/spaces/KoreaPeter/DeepFake-Image-Detection">
+      <img src="{{ '/assets/img/demos/deepguard-image.webp' | relative_url }}" alt="" width="1024" height="544" loading="lazy">
+      <span class="sp-cat">Deepfake Detection</span>
+      <strong>DeepGuard — Image Deepfake Detection</strong>
+      <span class="sp-desc">MS-Eff-GCViT deepfake image detector with 6 domain-specific models covering Asian, Celebrity, and Western faces across Fast (B0) and Pro (B5) variants.</span>
+      <span class="sp-chips"><span>MS-Eff-GCViT</span><span>Deepfake Detection</span><span>PyPI</span><span>Hugging Face</span><span>Computer Vision</span></span>
+      <span class="sp-more">Open Live Demo →</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://huggingface.co/spaces/KoreaPeter/DeepFake-Video-Detection">
+      <img src="{{ '/assets/img/demos/deepguard-video.webp' | relative_url }}" alt="" width="1024" height="544" loading="lazy">
+      <span class="sp-cat">Deepfake Detection</span>
+      <strong>DeepGuard — Video Deepfake Detection</strong>
+      <span class="sp-desc">Interactive video deepfake analyzer running frame-level detection with configurable sampling, TTA, and confidence/mean/vote aggregation.</span>
+      <span class="sp-chips"><span>Video Forensics</span><span>ZeroGPU</span><span>MS-Eff-GCViT</span><span>Gradio</span><span>PyTorch</span></span>
+      <span class="sp-more">Open Live Demo →</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://huggingface.co/spaces/KoreaPeter/DeepFake-Detection-XAI">
+      <img src="{{ '/assets/img/demos/deepguard-xai.webp' | relative_url }}" alt="" width="1024" height="544" loading="lazy">
+      <span class="sp-cat">Explainable AI</span>
+      <strong>DeepGuard XAI — Dual-Branch Explainability</strong>
+      <span class="sp-desc">Dual-branch explainability demo revealing both local forgery artifacts and global semantic cues behind deepfake predictions.</span>
+      <span class="sp-chips"><span>XAI</span><span>GradCAM++</span><span>EigenGradCAM</span><span>Deepfake Forensics</span><span>PyTorch</span></span>
+      <span class="sp-more">Open Live Demo →</span>
+    </a>
+  </li>
+</ul>
+<p>Also: <a href="https://huggingface.co/spaces/KoreaPeter/DeepClip">DeepClip demo</a></p>
 
 {% capture kaggle %}
 
