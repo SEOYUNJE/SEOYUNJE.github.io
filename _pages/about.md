@@ -25,27 +25,10 @@ permalink: /
   </div>
 </div>
 
-<h2>경력</h2>
-<ol class="sp-timeline sp-exp">
-  <li>
-    <p class="sp-date"><time datetime="2026-07">2026.07 – 2026.12</time> · 인턴</p>
-    <h3>BILab 연구 인턴</h3>
-    <p>서울대학교 · 서울</p>
-  </li>
-</ol>
-
-<h2>학력</h2>
-<ol class="sp-timeline sp-edu">
-  <li>
-    <p class="sp-date"><time datetime="2025-03">2025.03 – 2027.02</time></p>
-    <h3>소프트웨어학부 인공지능전공</h3>
-    <p>충북대학교 · 졸업 예정</p>
-  </li>
-  <li>
-    <p class="sp-date"><time datetime="2020">2020 – 2023.12</time></p>
-    <h3>신소재공학과</h3>
-    <p>충북대학교</p>
-  </li>
+<ol class="sp-route" aria-label="학력과 경력">
+  <li><time datetime="2020">2020 – 2023.12</time><strong>신소재공학과</strong>충북대학교</li>
+  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>소프트웨어학부 인공지능전공</strong>충북대학교</li>
+  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>BILab 연구 인턴</strong>서울대학교</li>
 </ol>
 
 <h2>About me</h2>
@@ -145,6 +128,7 @@ permalink: /
       <text x="18" y="18">90%</text>
     </svg>
     <strong>언어</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -153,6 +137,7 @@ permalink: /
       <text x="18" y="18">85%</text>
     </svg>
     <strong>딥러닝</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -161,6 +146,7 @@ permalink: /
       <text x="18" y="18">75%</text>
     </svg>
     <strong>서빙·배포</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -169,6 +155,7 @@ permalink: /
       <text x="18" y="18">70%</text>
     </svg>
     <strong>실험·협업</strong>
+    <span>Advanced</span>
   </li>
 </ul>
 <ul class="sp-log">

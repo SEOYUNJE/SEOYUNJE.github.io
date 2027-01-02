@@ -26,27 +26,10 @@ description: Medical AI research portfolio of Yunje Seo
   </div>
 </div>
 
-<h2>Experience</h2>
-<ol class="sp-timeline sp-exp">
-  <li>
-    <p class="sp-date"><time datetime="2026-07">2026.07 – 2026.12</time> · Internship</p>
-    <h3>Research Intern, BILab</h3>
-    <p>Seoul National University · Seoul</p>
-  </li>
-</ol>
-
-<h2>Education</h2>
-<ol class="sp-timeline sp-edu">
-  <li>
-    <p class="sp-date"><time datetime="2025-03">2025.03 – 2027.02</time></p>
-    <h3>Software, AI Major</h3>
-    <p>Chungbuk National University · Expected</p>
-  </li>
-  <li>
-    <p class="sp-date"><time datetime="2020">2020 – 2023.12</time></p>
-    <h3>Materials Science and Engineering</h3>
-    <p>Chungbuk National University</p>
-  </li>
+<ol class="sp-route" aria-label="Education and experience">
+  <li><time datetime="2020">2020 – 2023.12</time><strong>Materials Science and Engineering</strong>Chungbuk National University</li>
+  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>Software, AI Major</strong>Chungbuk National University</li>
+  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>Research Intern, BILab</strong>Seoul National University</li>
 </ol>
 
 <h2>About me</h2>
@@ -146,6 +129,7 @@ description: Medical AI research portfolio of Yunje Seo
       <text x="18" y="18">90%</text>
     </svg>
     <strong>Language</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -154,6 +138,7 @@ description: Medical AI research portfolio of Yunje Seo
       <text x="18" y="18">85%</text>
     </svg>
     <strong>Deep Learning</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -162,6 +147,7 @@ description: Medical AI research portfolio of Yunje Seo
       <text x="18" y="18">75%</text>
     </svg>
     <strong>Serving</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -170,6 +156,7 @@ description: Medical AI research portfolio of Yunje Seo
       <text x="18" y="18">70%</text>
     </svg>
     <strong>Tooling</strong>
+    <span>Advanced</span>
   </li>
 </ul>
 <ul class="sp-log">
