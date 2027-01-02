@@ -203,45 +203,61 @@ html[data-theme="dark"] .sp-hero {
   box-shadow: 0 0 60px 14px rgba(36, 150, 237, 0.55);
 }
 
-/* Flight path: a real sequence, so it reads as one */
-.sp-route {
-  position: relative;
+/* Experience and education: timeline cards */
+.sp-timeline {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0 0 3rem;
+  gap: 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.sp-route li {
-  position: relative;
-  padding: 1.75rem 1rem 0 0;
-  border-top: 2px dashed var(--global-theme-color);
+.sp-edu {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.sp-route li::before {
+.sp-timeline li {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.25rem 3rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 1rem;
+  word-break: keep-all;
+}
+/* rail and node */
+.sp-timeline li::before,
+.sp-timeline li::after {
   content: "";
   position: absolute;
-  top: -9px;
-  left: 0;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 3px solid var(--global-theme-color);
-  background: var(--global-bg-color);
 }
-.sp-route li:last-child::before {
+.sp-timeline li::before {
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  width: 1px;
   background: var(--global-theme-color);
-  box-shadow: 0 0 0 6px rgba(36, 150, 237, 0.25);
+  opacity: 0.35;
 }
-.sp-route time {
-  display: block;
+.sp-timeline li::after {
+  top: 1.4rem;
+  left: calc(1.5rem - 6px);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--global-theme-color);
+}
+.sp-timeline h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+.sp-timeline p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.sp-timeline .sp-date {
   color: var(--global-text-color-light);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-}
-.sp-route strong {
-  display: block;
-  font-family: var(--sp-display);
-  font-size: 1.1rem;
 }
 
 .pf-table {
@@ -395,22 +411,8 @@ html[data-theme="dark"] .sp-hero {
   .sp-hero {
     padding-top: 2.5rem;
   }
-  .sp-route {
+  .sp-edu {
     grid-template-columns: minmax(0, 1fr);
-    margin-left: 8px;
-  }
-  .sp-route li {
-    padding: 0 0 1.5rem 1.75rem;
-    border-top: 0;
-    border-left: 2px dashed var(--global-theme-color);
-  }
-  .sp-route li::before {
-    top: 4px;
-    left: -9px;
-  }
-  .sp-route li:last-child {
-    border-left-color: transparent;
-    padding-bottom: 0;
   }
 }
 
@@ -431,82 +433,6 @@ html[data-theme="dark"] .sp-hero {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* ship travels from the first waypoint to the current one */
-  .sp-route::after {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: 3px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow:
-      0 0 0 2px var(--sp-ion),
-      0 0 14px 5px rgba(36, 150, 237, 0.8);
-    animation: sp-fly 6s ease-in-out infinite;
-  }
-  .sp-route li:last-child::before {
-    animation: sp-ping 2s ease-out infinite;
-  }
-}
-@keyframes sp-fly {
-  0% {
-    left: 3px;
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  80%,
-  90% {
-    left: calc(66.667% + 3px);
-    opacity: 1;
-  }
-  100% {
-    left: calc(66.667% + 3px);
-    opacity: 0;
-  }
-}
-@keyframes sp-ping {
-  from {
-    box-shadow: 0 0 0 0 rgba(36, 150, 237, 0.7);
-  }
-  to {
-    box-shadow: 0 0 0 14px rgba(36, 150, 237, 0);
-  }
-}
-html.sp-paused .sp-route::after,
-html.sp-paused .sp-route li:last-child::before {
-  animation-play-state: paused;
-}
-@media (max-width: 700px) {
-  .sp-route::after {
-    left: -5px;
-    top: 6px;
-    animation-name: sp-fly-down;
-  }
-}
-@keyframes sp-fly-down {
-  0% {
-    top: 6px;
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  80%,
-  90% {
-    top: calc(100% - 4.5rem);
-    opacity: 1;
-  }
-  100% {
-    top: calc(100% - 4.5rem);
-    opacity: 0;
-  }
-}
-
 /* Language switch */
 .sp-lang {
   position: absolute;
