@@ -60,11 +60,39 @@ description: Medical AI research portfolio of Yunje Seo
 </div>
 
 <h2>AI Projects</h2>
-<ul class="sp-log sp-repos">
-  <li><b><a href="https://github.com/SEOYUNJE/GI-Lesion-Detection">GI-Lesion-Detection</a></b><span lang="en">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span></li>
-  <li><b><a href="https://github.com/SEOYUNJE/ChestXray-Atlas">ChestXray-Atlas</a></b><span lang="en">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span></li>
-  <li><b><a href="https://github.com/HanMoonSub/DeepGuard">DeepGuard</a></b><span lang="en">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span></li>
-  <li><b><a href="https://github.com/SEOYUNJE/DeepClip">DeepClip</a></b><span lang="en">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span></li>
+<ul class="sp-work">
+  <li>
+    <a href="https://github.com/SEOYUNJE/GI-Lesion-Detection" lang="en">
+      <img src="{{ '/assets/img/projects/gi-lesion.svg' | relative_url }}" alt="" width="640" height="400" loading="lazy">
+      <span class="sp-cat">Medical Imaging</span>
+      <strong>GI-Lesion-Detection</strong>
+      <span class="sp-desc">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/SEOYUNJE/ChestXray-Atlas" lang="en">
+      <img src="{{ '/assets/img/projects/chestxray.svg' | relative_url }}" alt="" width="640" height="400" loading="lazy">
+      <span class="sp-cat">Medical Imaging</span>
+      <strong>ChestXray-Atlas</strong>
+      <span class="sp-desc">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/HanMoonSub/DeepGuard" lang="en">
+      <img src="{{ '/assets/img/projects/deepguard.svg' | relative_url }}" alt="" width="640" height="400" loading="lazy">
+      <span class="sp-cat">Deepfake Detection</span>
+      <strong>DeepGuard</strong>
+      <span class="sp-desc">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/SEOYUNJE/DeepClip" lang="en">
+      <img src="{{ '/assets/img/projects/deepclip.svg' | relative_url }}" alt="" width="640" height="400" loading="lazy">
+      <span class="sp-cat">Vision-Language Models</span>
+      <strong>DeepClip</strong>
+      <span class="sp-desc">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span>
+    </a>
+  </li>
 </ul>
 <p>See <a href="{{ '/en/projects/' | relative_url }}">Projects</a> for details.</p>
 
