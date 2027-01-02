@@ -40,6 +40,18 @@ nav_order: 1
 
 </div>
 
+## MCP Servers & Plugin
+
+<div class="pf-table" markdown="1">
+
+| Type                  | Name                                                                     | Setup                                                                              | About                                                               |
+| --------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 🖥️ Local MCP server   | [deepclip-mcp](https://github.com/SEOYUNJE/DeepClip#-claude-code-plugin) | `uv tool install "deepclip[mcp]"`                                                  | Checks local images and videos on your machine; nothing is uploaded |
+| 🌐 Remote MCP server  | [DeepClip Space](https://huggingface.co/spaces/KoreaPeter/deepclip)      | `https://koreapeter-deepclip.hf.space/gradio_api/mcp/`                             | Runs the same checks on public media URLs; no install, no sign-in   |
+| 🔌 Claude Code plugin | [deepclip](https://github.com/SEOYUNJE/DeepClip#-claude-code-plugin)     | `/plugin marketplace add SEOYUNJE/DeepClip`<br>`/plugin install deepclip@deepclip` | Bundles both servers with two skills: face-forgery scan and report  |
+
+</div>
+
 ## Hugging Face
 
 [huggingface.co/KoreaPeter](https://huggingface.co/KoreaPeter)
