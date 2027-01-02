@@ -17,8 +17,8 @@ if (!localStorage.getItem("sp-space-default")) {
   const skies = [];
   const buttons = [];
 
-  // new projects in the About list become new planets
-  const names = [...document.querySelectorAll(".sp-repos a")].map((a) => a.textContent);
+  // new project cards on About become new planets
+  const names = [...document.querySelectorAll(".sp-work strong")].map((a) => a.textContent);
 
   document.querySelectorAll(".sp-hero").forEach((hero) => {
     const canvas = hero.querySelector(".sp-stars");
@@ -111,11 +111,7 @@ if (!localStorage.getItem("sp-space-default")) {
     buttons.push(button);
   });
 
-  const label = () =>
-    buttons.forEach(
-      (b) =>
-        (b.textContent = location.pathname.startsWith("/en/") ? (paused ? "Play motion" : "Pause motion") : paused ? "움직임 켜기" : "움직임 멈추기")
-    );
+  const label = () => buttons.forEach((b) => (b.textContent = paused ? "Play motion" : "Pause motion"));
   label();
 
   if (reduced || !skies.length) return;
