@@ -44,7 +44,7 @@ nav_order: 1
 
 [huggingface.co/KoreaPeter](https://huggingface.co/KoreaPeter)
 
-**215,927** downloads across 8 models in the last 30 days · 6,380 across 2 datasets (as of 2026-12-29)
+**215,927** downloads across 8 models in the last 30 days (as of 2026-12-29)
 
 <div class="pf-table" markdown="1">
 
@@ -60,8 +60,6 @@ nav_order: 1
 | [ms-eff-gcvit-deepfake-b5-ff-plus-plus](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b5-ff-plus-plus) | MS-Eff-GCViT B5          | FaceForensics++ | 22,351          |
 
 </div>
-
-Datasets: [FF++ forgery artifact annotations](https://huggingface.co/datasets/KoreaPeter/faceforensics-c23-forgery-annotation) (5,429 downloads in 30 days) and 1 more
 {% endcapture %}
 {{ hf | markdownify }}
 
