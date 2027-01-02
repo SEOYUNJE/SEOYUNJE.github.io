@@ -72,7 +72,7 @@ permalink: /
   </li>
   <li>
     <a href="https://github.com/SEOYUNJE/ChestXray-Atlas" lang="en">
-      <img src="{{ '/assets/img/projects/chestxray.jpg' | relative_url }}" alt="" width="1200" height="424" class="sp-fit sp-light" loading="lazy">
+      <img src="{{ '/assets/img/projects/chestxray.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
       <span class="sp-cat">Medical Imaging</span>
       <strong>ChestXray-Atlas</strong>
       <span class="sp-desc">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span>
@@ -82,7 +82,7 @@ permalink: /
   </li>
   <li>
     <a href="https://github.com/HanMoonSub/DeepGuard" lang="en">
-      <img src="{{ '/assets/img/projects/deepguard.gif' | relative_url }}" alt="" width="1020" height="352" class="sp-fit" loading="lazy">
+      <img src="{{ '/assets/img/projects/deepguard.jpg' | relative_url }}" alt="" width="1080" height="696" class="sp-fit sp-light" loading="lazy">
       <span class="sp-cat">Deepfake Detection</span>
       <strong>DeepGuard</strong>
       <span class="sp-desc">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span>
