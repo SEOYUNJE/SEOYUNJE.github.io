@@ -26,10 +26,27 @@ description: Medical AI research portfolio of Yunje Seo
   </div>
 </div>
 
-<ol class="sp-route" aria-label="Education and experience">
-  <li><time datetime="2020">2020 – 2023.12</time><strong>Materials Science and Engineering</strong>Chungbuk National University</li>
-  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>Software, AI Major</strong>Chungbuk National University</li>
-  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>Research Intern, BILab</strong>Seoul National University</li>
+<h2>Experience</h2>
+<ol class="sp-timeline sp-exp">
+  <li>
+    <p class="sp-date"><time datetime="2026-07">2026.07 – 2026.12</time> · Internship</p>
+    <h3>Research Intern, BILab</h3>
+    <p>Seoul National University · Seoul</p>
+  </li>
+</ol>
+
+<h2>Education</h2>
+<ol class="sp-timeline sp-edu">
+  <li>
+    <p class="sp-date"><time datetime="2025-03">2025.03 – 2027.02</time></p>
+    <h3>Software, AI Major</h3>
+    <p>Chungbuk National University · Expected</p>
+  </li>
+  <li>
+    <p class="sp-date"><time datetime="2020">2020 – 2023.12</time></p>
+    <h3>Materials Science and Engineering</h3>
+    <p>Chungbuk National University</p>
+  </li>
 </ol>
 
 <h2>About me</h2>
