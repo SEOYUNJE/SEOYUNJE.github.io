@@ -25,27 +25,10 @@ permalink: /
   </div>
 </div>
 
-<h2>경력</h2>
-<ol class="sp-timeline sp-exp">
-  <li>
-    <p class="sp-date"><time datetime="2026-07">2026.07 – 2026.12</time> · 인턴</p>
-    <h3>BILab 연구 인턴</h3>
-    <p>서울대학교 · 서울</p>
-  </li>
-</ol>
-
-<h2>학력</h2>
-<ol class="sp-timeline sp-edu">
-  <li>
-    <p class="sp-date"><time datetime="2025-03">2025.03 – 2027.02</time></p>
-    <h3>소프트웨어학부 인공지능전공</h3>
-    <p>충북대학교 · 졸업 예정</p>
-  </li>
-  <li>
-    <p class="sp-date"><time datetime="2020">2020 – 2023.12</time></p>
-    <h3>신소재공학과</h3>
-    <p>충북대학교</p>
-  </li>
+<ol class="sp-route" aria-label="학력과 경력">
+  <li><time datetime="2020">2020 – 2023.12</time><strong>신소재공학과</strong>충북대학교</li>
+  <li><time datetime="2025-03">2025.03 – 2027.02</time><strong>소프트웨어학부 인공지능전공</strong>충북대학교</li>
+  <li><time datetime="2026-07">2026.07 – 2026.12</time><strong>BILab 연구 인턴</strong>서울대학교</li>
 </ol>
 
 <h2>About me</h2>
@@ -59,11 +42,47 @@ permalink: /
 </div>
 
 <h2>AI 프로젝트</h2>
-<ul class="sp-log sp-repos">
-  <li><b><a href="https://github.com/SEOYUNJE/GI-Lesion-Detection">GI-Lesion-Detection</a></b><span lang="en">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span></li>
-  <li><b><a href="https://github.com/SEOYUNJE/ChestXray-Atlas">ChestXray-Atlas</a></b><span lang="en">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span></li>
-  <li><b><a href="https://github.com/HanMoonSub/DeepGuard">DeepGuard</a></b><span lang="en">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span></li>
-  <li><b><a href="https://github.com/SEOYUNJE/DeepClip">DeepClip</a></b><span lang="en">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span></li>
+<ul class="sp-work">
+  <li>
+    <a href="https://github.com/SEOYUNJE/GI-Lesion-Detection" lang="en">
+      <img src="{{ '/assets/img/projects/gi-lesion.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
+      <span class="sp-cat">Medical Imaging</span>
+      <strong>GI-Lesion-Detection</strong>
+      <span class="sp-desc">GI lesion detection (ulcer, polyp, cancer) in endoscopy images with YOLO, Detectron2 &amp; EfficientDet.</span>
+      <span class="sp-chips"><span>endoscopy</span><span>object-detection</span><span>medical-imaging</span><span>ensemble-learning</span><span>weighted-boxes-fusion</span></span>
+      <span class="sp-more">View on GitHub →</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/SEOYUNJE/ChestXray-Atlas" lang="en">
+      <img src="{{ '/assets/img/projects/chestxray.jpg' | relative_url }}" alt="" width="880" height="760" loading="lazy">
+      <span class="sp-cat">Medical Imaging</span>
+      <strong>ChestXray-Atlas</strong>
+      <span class="sp-desc">Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization</span>
+      <span class="sp-chips"><span>chest-xray</span><span>multi-label-classification</span><span>hierarchical-classification</span><span>grad-cam</span><span>lung-segmentation</span></span>
+      <span class="sp-more">View on GitHub →</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/HanMoonSub/DeepGuard" lang="en">
+      <img src="{{ '/assets/img/projects/deepguard.jpg' | relative_url }}" alt="" width="1080" height="696" class="sp-fit sp-light" loading="lazy">
+      <span class="sp-cat">Deepfake Detection</span>
+      <strong>DeepGuard</strong>
+      <span class="sp-desc">Multi-Scale Efficient Global Context Vision Transformer for Robust Deepfake Detection</span>
+      <span class="sp-chips"><span>deepfake-detection</span><span>gcvit</span><span>vision-transformer</span><span>explainable-ai</span><span>grad-cam</span></span>
+      <span class="sp-more">View on GitHub →</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/SEOYUNJE/DeepClip" lang="en">
+      <img src="{{ '/assets/img/projects/deepclip.jpg' | relative_url }}" alt="" width="1200" height="467" class="sp-fit sp-light" loading="lazy">
+      <span class="sp-cat">Vision-Language Models</span>
+      <strong>DeepClip</strong>
+      <span class="sp-desc">Region-Aware Face Forgery Artifact Description with Contrastive Language-Image Pre-training</span>
+      <span class="sp-chips"><span>clip</span><span>vision-language-model</span><span>deepfake-detection</span><span>face-forgery-detection</span><span>contrastive-learning</span></span>
+      <span class="sp-more">View on GitHub →</span>
+    </a>
+  </li>
 </ul>
 <p>자세한 내용은 <a href="{{ '/projects/' | relative_url }}">Projects</a>에서 볼 수 있습니다.</p>
 
@@ -109,6 +128,7 @@ permalink: /
       <text x="18" y="18">90%</text>
     </svg>
     <strong>언어</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -117,6 +137,7 @@ permalink: /
       <text x="18" y="18">85%</text>
     </svg>
     <strong>딥러닝</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -125,6 +146,7 @@ permalink: /
       <text x="18" y="18">75%</text>
     </svg>
     <strong>서빙·배포</strong>
+    <span>Advanced</span>
   </li>
   <li>
     <svg viewBox="0 0 36 36">
@@ -133,6 +155,7 @@ permalink: /
       <text x="18" y="18">70%</text>
     </svg>
     <strong>실험·협업</strong>
+    <span>Advanced</span>
   </li>
 </ul>
 <ul class="sp-log">
