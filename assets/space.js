@@ -17,8 +17,8 @@ if (!localStorage.getItem("sp-space-default")) {
   const skies = [];
   const buttons = [];
 
-  // new projects in the About list become new planets
-  const names = [...document.querySelectorAll(".sp-repos a")].map((a) => a.textContent);
+  // new project cards on About become new planets
+  const names = [...document.querySelectorAll(".sp-work strong")].map((a) => a.textContent);
 
   document.querySelectorAll(".sp-hero").forEach((hero) => {
     const canvas = hero.querySelector(".sp-stars");
