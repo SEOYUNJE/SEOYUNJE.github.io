@@ -424,6 +424,21 @@ html[data-theme="dark"] .sp-hero {
   font-size: 0.85rem;
   font-weight: 700;
 }
+.sp-work.sp-demos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sp-demos img {
+  height: auto;
+  aspect-ratio: 1024 / 544;
+}
+.sp-demos strong {
+  font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .sp-work.sp-demos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 700px) {
   .sp-work {
     grid-template-columns: minmax(0, 1fr);
