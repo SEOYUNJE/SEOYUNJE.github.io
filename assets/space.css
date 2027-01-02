@@ -347,12 +347,12 @@ html[data-theme="dark"] .sp-hero {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   height: 100%;
-  min-height: 18rem;
-  padding: 1.25rem;
+  padding: 15rem 1.25rem 1.25rem;
   overflow: hidden;
   border-radius: 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  background: #0b1020;
   color: #fff;
   /* theme underlines body links */
   text-decoration: none !important;
@@ -368,9 +368,10 @@ html[data-theme="dark"] .sp-hero {
 }
 .sp-work img {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 16rem;
   object-fit: cover;
   object-position: top;
   transition: scale 0.5s;
@@ -378,13 +379,16 @@ html[data-theme="dark"] .sp-hero {
 .sp-work a:hover img {
   scale: 1.03;
 }
-/* keeps text readable over the art */
+/* fades the README capture into the text panel */
 .sp-work a::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 11rem;
+  left: 0;
+  right: 0;
+  height: 5rem;
   z-index: 1;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 25%, transparent 70%);
+  background: linear-gradient(to top, #0b1020 5%, transparent);
 }
 .sp-work :is(span, strong) {
   position: relative;
@@ -406,6 +410,18 @@ html[data-theme="dark"] .sp-hero {
   font-size: 0.85rem;
   line-height: 1.5;
   opacity: 0.85;
+}
+.sp-work .sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.sp-work .sp-chips span {
+  padding: 0 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.72rem;
 }
 @media (max-width: 700px) {
   .sp-work {
