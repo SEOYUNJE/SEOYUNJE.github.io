@@ -33,10 +33,10 @@ nav_order: 1
 
 <div class="pf-table" markdown="1">
 
-| Package                                                        | Install                 | About                                                                                    |
-| -------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------- |
-| [deepclip](https://pypi.org/project/deepclip/) v1.5.0          | `pip install deepclip`  | Image/video forgery detection, 20 region-level artifact scores, MCP server for AI agents |
-| [deepguard](https://pypi.org/project/deepguard/) v2.0.1 (team) | `pip install deepguard` | MS-Eff-GCViT deepfake detectors (B0 fast, B5 accurate)                                   |
+| Package                                                 | Install                 | About                                                                                    |
+| ------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------- |
+| [deepclip](https://pypi.org/project/deepclip/) v1.5.0   | `pip install deepclip`  | Image/video forgery detection, 20 region-level artifact scores, MCP server for AI agents |
+| [deepguard](https://pypi.org/project/deepguard/) v2.0.1 | `pip install deepguard` | MS-Eff-GCViT deepfake detectors (B0 fast, B5 accurate)                                   |
 
 </div>
 
