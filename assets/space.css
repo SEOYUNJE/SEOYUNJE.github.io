@@ -153,7 +153,7 @@ html[data-theme="dark"] .sp-hero {
 .sp-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.75rem;
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
@@ -170,13 +170,20 @@ html[data-theme="dark"] .sp-hero {
   outline-offset: 2px;
 }
 .sp-links a:has(svg) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(229, 242, 252, 0.35);
+  border-radius: 50%;
+}
+.sp-links a:has(svg):hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
 }
 .sp-links svg {
-  width: 1.1em;
-  height: 1.1em;
+  width: 1.25rem;
+  height: 1.25rem;
   fill: currentColor;
 }
 .sp-system {
@@ -274,6 +281,50 @@ html[data-theme="dark"] .sp-hero {
   gap: 1rem;
   padding: 0.75rem 0;
   border-bottom: 1px solid var(--global-divider-color);
+}
+
+/* Tech stack: one ring per area */
+.sp-donuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.sp-donuts li {
+  flex: 0 1 calc(25% - 0.6rem);
+  text-align: center;
+}
+.sp-donuts svg {
+  width: 5.25rem;
+  height: 5.25rem;
+  fill: none;
+  stroke: var(--global-divider-color);
+  stroke-width: 3;
+}
+.sp-donuts .sp-arc {
+  stroke: var(--global-theme-color);
+  stroke-linecap: round;
+}
+.sp-donuts text {
+  fill: var(--global-text-color);
+  stroke: none;
+  font: 600 8px var(--sp-display);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.sp-donuts strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+@media (max-width: 700px) {
+  .sp-donuts li {
+    flex-basis: calc(50% - 0.6rem);
+  }
 }
 
 [role="main"] .sp-post {
