@@ -268,7 +268,7 @@ html[data-theme="dark"] .sp-hero {
   padding: 0;
   list-style: none;
 }
-.sp-log > li {
+.sp-log li {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1rem;
@@ -287,7 +287,7 @@ html[data-theme="dark"] .sp-hero {
   list-style: none;
 }
 .sp-donuts li {
-  flex: 0 1 calc(20% - 0.6rem);
+  flex: 0 1 calc(25% - 0.6rem);
   text-align: center;
 }
 .sp-donuts svg {
@@ -308,28 +308,15 @@ html[data-theme="dark"] .sp-hero {
   text-anchor: middle;
   dominant-baseline: central;
 }
-.sp-donuts :is(strong, span) {
-  display: block;
-  line-height: 1.4;
-}
 .sp-donuts strong {
+  display: block;
   margin-top: 0.5rem;
   font-size: 0.9rem;
-}
-.sp-donuts span {
-  color: var(--global-text-color-light);
-  font-size: 0.8rem;
-}
-.sp-log.sp-skills > li {
-  grid-template-columns: 16rem minmax(0, 1fr);
+  line-height: 1.4;
 }
 @media (max-width: 700px) {
   .sp-donuts li {
     flex-basis: calc(50% - 0.6rem);
-  }
-  .sp-log.sp-skills > li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
   }
 }
 
@@ -363,8 +350,7 @@ html[data-theme="dark"] .sp-hero {
   padding: 0;
   list-style: none;
 }
-.sp-projects .sp-tags li,
-.sp-skills .sp-tags li {
+.sp-projects .sp-tags li {
   padding: 0 0.6rem;
   border: 1px solid var(--global-divider-color);
   border-radius: 999px;
